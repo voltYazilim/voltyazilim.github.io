@@ -190,10 +190,11 @@ html:not(.js) .tabs__list { display:none; }
 .wire-figure__head { display:flex; align-items:flex-end; justify-content:space-between; gap:16px; margin-bottom:24px; border-bottom:1px solid var(--line); }
 .wire-figure__title { padding:0 0 8px; color:var(--muted); font-family:var(--font-mono); font-size:var(--text-xs); font-weight:400; letter-spacing:.04em; }
 .wire-figure__head .tabs__list { justify-content:flex-end; } .wire-figure__head .tabs__tab { padding-inline:8px; }
-.wire-string { display:flex; flex-wrap:wrap; align-items:center; min-height:128px; padding-block:16px; font-family:var(--font-mono); font-size:var(--text-wire); font-weight:700; line-height:1.2; letter-spacing:-.045em; overflow-wrap:anywhere; }
-.wire-token { position:relative; display:inline-flex; align-items:center; max-width:100%; padding:4px 0; overflow-wrap:anywhere; }
+.wire-string { display:flex; flex-wrap:wrap; align-items:center; min-height:128px; padding-block:16px; font-family:var(--font-mono); font-size:clamp(1.125rem,2.2vw,2.5rem); font-weight:700; line-height:1.2; letter-spacing:-.045em; overflow-wrap:anywhere; }
+.hero__figure .wire-string { font-size:clamp(1.125rem,1.9vw,2rem); overflow-wrap:anywhere; }
+.wire-token { position:relative; display:inline-flex; align-items:center; max-width:100%; padding:4px 0; overflow-wrap:anywhere; word-break:break-all; }
 .js .wire-token { transition:transform var(--duration-token) var(--ease); }
-.wire-token--user { color:var(--token-user); } .wire-token--port { color:var(--token-port); }
+.wire-token--user { color:var(--token-user); min-width:0; } .wire-token--port { color:var(--token-port); }
 .wire-token--geo { color:var(--token-geo); } .wire-token--scheme { color:var(--muted); }
 .wire-token--pass { min-width:4.4ch; color:transparent; user-select:none; }
 .wire-token--pass::before { content:""; display:block; width:3.4ch; height:.85em; background:var(--fg); }
@@ -408,6 +409,7 @@ html:not(.js) .wire-figure .wire-punctuation { display:inline; }
   .wire-figure__head .tabs__list { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); }
   .wire-figure__head .tabs__tab { padding-inline:8px; }
   .wire-string { display:grid; grid-template-columns:1fr; gap:0; min-height:0; padding-block:8px; font-size:clamp(1.125rem,5.2vw,1.75rem); letter-spacing:-.03em; }
+  .hero__figure .wire-string { font-size:clamp(1.125rem,5.2vw,1.75rem); }
   .wire-token { display:flex; flex-wrap:wrap; padding:8px 0; border-bottom:1px dashed var(--line); }
   .wire-token::after { content:attr(data-field); margin-left:auto; padding-left:8px; color:var(--muted); font-size:var(--text-xs); font-weight:400; letter-spacing:.04em; }
   .wire-host { padding:4px; } .wire-brackets,.js .wire-figure__brackets { display:none; }

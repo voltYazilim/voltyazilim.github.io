@@ -1184,7 +1184,7 @@
       items.forEach(function (item) {
         item.bracket.style.visibility = 'visible';
         item.bracket.style.left = (item.box.left - hostBox.left) + 'px';
-        item.bracket.style.top = (item.rowBottom - hostBox.top + 12 + item.rowIndex * 56) + 'px';
+        item.bracket.style.top = (item.rowBottom - stringBox.bottom + 12 + item.rowIndex * 56) + 'px';
         item.bracket.style.width = item.box.width + 'px';
       });
       bracketHost.style.height = Math.max(64, (rowIndex + 1) * 56 + 8) + 'px';
