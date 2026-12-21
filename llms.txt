@@ -1,0 +1,59 @@
+# VoltYazilim Developer Tools
+
+> Landing page for the open-source proxy, SOCKS5 UDP, MCP and web scraping tools published by VoltYazilim, the team behind the HasProxy residential proxy network. The site is a single static page at https://voltyazilim.github.io/ that links each project to its repository, package and guide.
+
+The projects listed under Projects are MIT-licensed in their own repositories and work with any standard HTTP(S) or SOCKS5 proxy gateway. The published npm and PyPI packages have no required third-party dependencies.
+
+## Projects
+
+- [hasproxy-mcp](https://github.com/voltYazilim/hasproxy-mcp): Model Context Protocol server (run with `npx -y hasproxy-mcp`) that lets AI agents parse proxy strings, build geo-targeted and sticky credentials, generate and audit antidetect browser proxy batches, look up IP/ASN data and estimate bandwidth cost.
+- [proxy-string-kit (Python)](https://github.com/voltYazilim/proxy-string-kit): Library and `proxy-kit` CLI (`pip install proxy-string-kit`) that parses, normalizes and masks proxy strings and converts them to requests, httpx, aiohttp, Playwright and curl formats.
+- [proxy-string-kit (Node.js)](https://github.com/voltYazilim/proxy-string-kit-js): The same parser and `proxy-kit` CLI as an ESM JavaScript package with type definitions (`npm install proxy-string-kit`), with Playwright, Puppeteer, Axios and undici output.
+- [socks5-udp-checker](https://github.com/voltYazilim/socks5-udp-checker): Python CLI and library (`pip install socks5-udp-checker`) that verifies RFC 1928 SOCKS5 UDP ASSOCIATE with WebRTC STUN, QUIC/HTTP3 and UDP DNS probes.
+- [serp-geo-rank-tracker](https://github.com/voltYazilim/serp-geo-rank-tracker): Python library and CLI (`pip install serp-geo-rank-tracker`) that compares localized pages, hreflang tags and prices across countries, with a country-specific Bing and DuckDuckGo keyword rank script.
+- [playwright-residential-proxy-starter](https://github.com/voltYazilim/playwright-residential-proxy-starter): Playwright templates for Node.js and Python with sticky and rotating sessions and image/font/media blocking, plus a Scrapy downloader middleware.
+- [globe-ip-changer-extension](https://github.com/voltYazilim/globe-ip-changer-extension): Manifest V3 proxy switcher extension for Chrome and Firefox with country selection, sticky sessions and a WebRTC leak guard.
+
+## More tools
+
+- [antidetect-proxy-manager](https://github.com/voltYazilim/antidetect-proxy-manager): Library and CLI (`npm install antidetect-proxy-manager`) that generates sticky proxy profiles with unique session IDs for antidetect browsers and Playwright, and audits exports for duplicate sessions.
+- [hasproxy-browser-extension](https://github.com/voltYazilim/hasproxy-browser-extension): Manifest V3 proxy switcher for Chrome, Edge, Brave and Firefox with a proxy-string paste parser and a WebRTC leak guard.
+- [proxy-checker-cli](https://github.com/voltYazilim/proxy-checker-cli): Concurrent Python and Node.js scripts that bulk-test HTTP(S) and SOCKS5 proxies for reachability, exit IP and latency.
+- [nodriver-stealth-scraper](https://github.com/voltYazilim/nodriver-stealth-scraper): Python scraping starter combining nodriver and Playwright with residential proxies.
+- [awesome-web-scraping-and-proxies](https://github.com/voltYazilim/awesome-web-scraping-and-proxies): Curated list of open-source scraping frameworks, stealth browsers and proxy diagnostic tools.
+
+## Packages
+
+- [hasproxy-mcp on npm](https://www.npmjs.com/package/hasproxy-mcp)
+- [proxy-string-kit on npm](https://www.npmjs.com/package/proxy-string-kit)
+- [proxy-string-kit on PyPI](https://pypi.org/project/proxy-string-kit/)
+- [socks5-udp-checker on PyPI](https://pypi.org/project/socks5-udp-checker/)
+- [serp-geo-rank-tracker on PyPI](https://pypi.org/project/serp-geo-rank-tracker/)
+- [antidetect-proxy-manager on npm](https://www.npmjs.com/package/antidetect-proxy-manager)
+
+## HasProxy resources
+
+- [HasProxy](https://hasproxy.com/): Residential proxy network operated by the same team.
+- [Residential proxies](https://hasproxy.com/en/products/residential): Residential product at $1/GB, the same rate at any volume, with GB that never expires.
+- [Pricing](https://hasproxy.com/en/pricing): Current prices for all products.
+- [Documentation](https://hasproxy.com/en/docs): Gateway API and username targeting parameters.
+- [Protocols](https://hasproxy.com/en/protocols): HTTP(S) and SOCKS5 ports per product; SOCKS5 UDP is supported on Residential and Unlimited Residential, and Premium Residential is TCP only.
+- [Locations](https://hasproxy.com/en/locations): Countries and cities available for geo-targeting.
+
+## Guides
+
+- [AI agent web scraping with MCP](https://hasproxy.com/en/blog/ai-agent-web-scraping-mcp-residential-proxies): Background for hasproxy-mcp.
+- [SOCKS5 UDP, WebRTC and QUIC guide](https://hasproxy.com/en/blog/socks5-udp-proxies-webrtc-quic-guide): Background for socks5-udp-checker.
+- [SERP and SEO tracking](https://hasproxy.com/en/use-cases/serp-seo-tracking): Use case for serp-geo-rank-tracker.
+- [Playwright integration](https://hasproxy.com/en/integrations/playwright): Proxy setup for Playwright.
+
+## Optional
+
+- [Bulk proxy checker](https://hasproxy.com/en/tools/proxy-checker): Tests up to 200 proxy lines in the browser.
+- [Proxy speed and TTFB test](https://hasproxy.com/en/tools/proxy-speed-test)
+- [IP rotation verifier](https://hasproxy.com/en/tools/rotation-test)
+- [HTTP anonymity header checker](https://hasproxy.com/en/tools/header-checker)
+- [IP and ASN lookup](https://hasproxy.com/en/tools/ip-lookup)
+- [Bandwidth calculator](https://hasproxy.com/en/tools/bandwidth-calculator)
+- [My IP and WebRTC test](https://hasproxy.com/en/tools/my-ip)
+- [VoltYazilim on GitHub](https://github.com/voltYazilim): GitHub profile with all repositories.

@@ -2,8 +2,32 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://voltyazilim.github.io/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://voltyazilim.github.io/projects/hasproxy-mcp.html</loc>
+    <lastmod>2026-12-21</lastmod>
+  </url>
+  <url>
+    <loc>https://voltyazilim.github.io/projects/proxy-string-kit.html</loc>
+    <lastmod>2026-12-21</lastmod>
+  </url>
+  <url>
+    <loc>https://voltyazilim.github.io/projects/socks5-udp-checker.html</loc>
+    <lastmod>2026-12-21</lastmod>
+  </url>
+  <url>
+    <loc>https://voltyazilim.github.io/projects/serp-geo-rank-tracker.html</loc>
+    <lastmod>2026-12-21</lastmod>
+  </url>
+  <url>
+    <loc>https://voltyazilim.github.io/projects/playwright-residential-proxy-starter.html</loc>
+    <lastmod>2026-12-21</lastmod>
+  </url>
+  <url>
+    <loc>https://voltyazilim.github.io/projects/proxy-switcher-extension.html</loc>
+    <lastmod>2026-12-21</lastmod>
   </url>
 </urlset>

@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>proxy-string-kit: Proxy String Parser for Python &amp; Node</title>
+  <meta name="description" content="Parse, normalize and convert proxy strings in Python or JavaScript, with client configs, sticky credentials and a proxy-kit CLI.">
+  <link rel="canonical" href="https://voltyazilim.github.io/projects/proxy-string-kit.html">
+  <meta name="theme-color" content="#070A12" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#F5F7FB" media="(prefers-color-scheme: light)">
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="VoltYazilim Open Source">
+  <meta property="og:url" content="https://voltyazilim.github.io/projects/proxy-string-kit.html">
+  <meta property="og:title" content="proxy-string-kit: Proxy String Parser for Python &amp; Node">
+  <meta property="og:description" content="Parse, normalize and convert proxy strings in Python or JavaScript, with client configs, sticky credentials and a proxy-kit CLI.">
+  <meta property="og:image" content="https://voltyazilim.github.io/assets/img/og-cover.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="VoltYazilim Open Source — proxy, SOCKS5 UDP and scraping tools">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="proxy-string-kit: Proxy String Parser for Python &amp; Node">
+  <meta name="twitter:description" content="Parse, normalize and convert proxy strings in Python or JavaScript, with client configs, sticky credentials and a proxy-kit CLI.">
+  <meta name="twitter:image" content="https://voltyazilim.github.io/assets/img/og-cover.png">
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <script defer src="/assets/js/site.js"></script>
+  <script>
+    (function () {
+      var d = document.documentElement;
+      d.classList.add('js');
+      try {
+        var t = localStorage.getItem('theme');
+        if (t === 'light' || t === 'dark') d.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareSourceCode",
+        "@id": "https://voltyazilim.github.io/projects/proxy-string-kit.html#software",
+        "name": "proxy-string-kit",
+        "description": "Zero-dependency Python and JavaScript libraries and proxy-kit CLI for parsing, normalizing and converting HTTP(S) and SOCKS5 proxy strings.",
+        "url": "https://voltyazilim.github.io/projects/proxy-string-kit.html",
+        "codeRepository": ["https://github.com/voltYazilim/proxy-string-kit", "https://github.com/voltYazilim/proxy-string-kit-js"],
+        "programmingLanguage": ["Python", "JavaScript"],
+        "runtimePlatform": ["Python 3.9+", "Node.js 18+"],
+        "license": "https://opensource.org/licenses/MIT",
+        "author": { "@type": "Organization", "name": "VoltYazilim", "url": "https://github.com/voltYazilim" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://voltyazilim.github.io/projects/proxy-string-kit.html#breadcrumbs",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://voltyazilim.github.io/" },
+          { "@type": "ListItem", "position": 2, "name": "Projects", "item": "https://voltyazilim.github.io/#projects" },
+          { "@type": "ListItem", "position": 3, "name": "proxy-string-kit", "item": "https://voltyazilim.github.io/projects/proxy-string-kit.html" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://voltyazilim.github.io/projects/proxy-string-kit.html#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is the Node package written in TypeScript?",
+            "acceptedAnswer": { "@type": "Answer", "text": "The Node package is JavaScript using ESM and includes type definitions for TypeScript consumers. It requires Node.js 18 or newer; the Python package requires Python 3.9 or newer." }
+          },
+          {
+            "@type": "Question",
+            "name": "Which proxy input formats can it parse?",
+            "acceptedAnswer": { "@type": "Answer", "text": "It handles host:port:user:pass, user:pass@host:port, HTTP(S) and SOCKS5 URLs, bracketed IPv6, and passwords containing @ or colons. Lists can skip blank lines and comments and remove duplicate endpoints." }
+          },
+          {
+            "@type": "Question",
+            "name": "Does parsing a proxy prove that it works?",
+            "acceptedAnswer": { "@type": "Answer", "text": "No. Parsing and conversion only produce configuration. A syntactically valid endpoint can still be offline, reject authentication or lack the protocol support your client needs." }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header" data-header>
+    <div class="container site-header__inner">
+      <a class="brand" href="/" aria-label="VoltYazilim Open Source — home"><span class="brand__mark"><img src="/assets/img/logo-mark.svg" alt="" width="34" height="34"></span><span class="brand__name">VoltYazilim <span class="brand__sub">Open Source</span></span></a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu" data-nav-toggle><span class="icon icon--menu" aria-hidden="true"></span></button>
+      <nav class="site-nav" id="site-nav" aria-label="Sections"><ul class="site-nav__list"><li><a class="site-nav__link" href="/#projects">Projects</a></li><li><a class="site-nav__link" href="/#playground">Playground</a></li><li><a class="site-nav__link" href="/#geo">Geo targeting</a></li><li><a class="site-nav__link" href="/#tools">Free tools</a></li><li><a class="site-nav__link" href="/#hasproxy">HasProxy</a></li><li><a class="site-nav__link" href="/#faq">FAQ</a></li></ul></nav>
+      <div class="site-header__actions"><button class="theme-toggle" type="button" aria-label="Toggle light and dark theme" data-theme-toggle><span class="icon icon--sun" aria-hidden="true"></span><span class="icon icon--moon" aria-hidden="true"></span></button><a class="btn btn--ghost btn--sm" href="https://github.com/voltYazilim" data-nav-close><span class="icon icon--github" aria-hidden="true"></span>GitHub</a></div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero" aria-labelledby="page-title">
+      <div class="container">
+        <ol class="breadcrumbs" aria-label="Breadcrumb"><li><a href="/">Home</a></li><li><a href="/#projects">Projects</a></li><li aria-current="page">proxy-string-kit</li></ol>
+        <div class="split">
+          <div>
+            <h1 class="page-hero__title" id="page-title">proxy-string-kit: parse and convert any proxy string</h1>
+            <p class="page-hero__lead">Turn inconsistent proxy exports into masked URLs, client-ready configuration and deduplicated lists without adding runtime dependencies.</p>
+            <div class="cmd"><span class="cmd__prompt" aria-hidden="true">$</span><code id="install-command">pip install proxy-string-kit</code><button class="copy-btn js-only" type="button" data-copy-target="install-command" aria-label="Copy Python install command"><span class="icon icon--copy" aria-hidden="true"></span>Copy</button></div>
+            <div class="btn-row page-hero__actions"><a class="btn btn--primary" href="https://github.com/voltYazilim/proxy-string-kit">Python on GitHub</a><a class="btn btn--ghost" href="https://github.com/voltYazilim/proxy-string-kit-js">Node on GitHub</a><a class="btn btn--ghost" href="https://pypi.org/project/proxy-string-kit/">PyPI</a><a class="btn btn--ghost" href="https://www.npmjs.com/package/proxy-string-kit">npm</a></div>
+          </div>
+          <div class="feature"><img src="/assets/img/icon-proxy-string-kit.svg" alt="" width="72" height="72"><h2 class="feature__title">One parser, two runtimes</h2><p class="feature__text">Python 3.9+ and Node.js 18+ are supported. The Node package is ESM JavaScript with type definitions, not a TypeScript-only API. Both packages include the <code>proxy-kit</code> CLI.</p><ul class="link-list"><li><a href="https://playwright.dev/docs/network#http-proxy">Playwright proxy documentation</a></li><li><a href="https://pptr.dev/guides/proxies">Puppeteer proxy guide</a></li></ul></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="install-title">
+      <div class="container">
+        <div class="section__head"><p class="eyebrow">Install</p><h2 class="section__title" id="install-title">Choose Python or Node.js</h2><p class="section__lead">Both implementations are dependency-free and expose equivalent parsing, list normalization and geo/sticky credential generation.</p></div>
+        <div class="split">
+          <div class="code-block code-block--output"><div class="code-block__bar"><span>Python 3.9+</span><button class="copy-btn" type="button" data-copy-target="python-install" aria-label="Copy Python install command"><span class="icon icon--copy" aria-hidden="true"></span>Copy</button></div><pre><code id="python-install">pip install proxy-string-kit</code></pre></div>
+          <div class="code-block code-block--output"><div class="code-block__bar"><span>Node.js 18+</span><button class="copy-btn" type="button" data-copy-target="node-install" aria-label="Copy Node install command"><span class="icon icon--copy" aria-hidden="true"></span>Copy</button></div><pre><code id="node-install">npm install proxy-string-kit</code></pre></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--alt" aria-labelledby="usage-title">
+      <div class="container">
+        <div class="section__head"><p class="eyebrow">Usage</p><h2 class="section__title" id="usage-title">Normalize once, pass the right shape to each client</h2><p class="section__lead">These examples use a generic gateway. Replace the placeholders with your own endpoint and credentials.</p></div>
+        <div class="code-block code-block--output"><div class="code-block__bar"><span>parse_proxy.py</span><button class="copy-btn" type="button" data-copy-target="python-example" aria-label="Copy Python parsing example"><span class="icon icon--copy" aria-hidden="true"></span>Copy</button></div><pre><code id="python-example">from proxy_string_kit import parse_proxy, parse_proxy_list
+
+ep = parse_proxy("gw.example.com:8000:USER:PASS", default_scheme="socks5")
+
+ep.to_url()           # socks5://USER:PASS@gw.example.com:8000
+ep.to_masked_url()    # socks5://USER:****@gw.example.com:8000
+ep.to_requests()      # {"http": "socks5://...", "https": "socks5://..."}
+ep.to_httpx()         # "socks5://..."
+ep.to_aiohttp()       # {"proxy": "socks5://gw.example.com:8000", "proxy_auth": ("...", "...")}
+ep.to_playwright()    # {"server": "socks5://gw.example.com:8000", "username": "...", "password": "..."}
+
+endpoints = parse_proxy_list(open("proxies.txt").read(), default_scheme="http", dedupe=True)</code></pre></div>
+        <div class="code-block code-block--output"><div class="code-block__bar"><span>parse-proxy.mjs</span><button class="copy-btn" type="button" data-copy-target="node-example" aria-label="Copy JavaScript parsing example"><span class="icon icon--copy" aria-hidden="true"></span>Copy</button></div><pre><code id="node-example">import { parseProxy, parseProxyList } from "proxy-string-kit";
+
+const ep = parseProxy("gw.example.com:8000:USER:PASS", { defaultScheme: "socks5" });
+
+ep.toUrl();         // socks5://USER:PASS@gw.example.com:8000
+ep.toMaskedUrl();   // socks5://USER:****@gw.example.com:8000
+ep.toPlaywright();  // { server: "socks5://gw.example.com:8000", username: "...", password: "..." }
+ep.toPuppeteer();   // { arg: "--proxy-server=socks5://gw.example.com:8000", ... }
+ep.toAxios();       // { protocol: "socks5", host: "gw.example.com", port: 8000, auth: { ... } }
+ep.toUndici();      // { uri: "socks5://gw.example.com:8000", token: "Basic ..." }
+
+const endpoints = parseProxyList(rawText, { defaultScheme: "http", dedupe: true });</code></pre></div>
+        <div class="code-block code-block--output"><div class="code-block__bar"><span>shell — proxy-kit CLI</span><button class="copy-btn" type="button" data-copy-target="cli-example" aria-label="Copy proxy-kit CLI examples"><span class="icon icon--copy" aria-hidden="true"></span>Copy</button></div><pre><code id="cli-example">proxy-kit parse "gw.example.com:8000:USER:PASS" --format playwright
+proxy-kit convert proxies.txt --format url --out normalized.txt
+npx proxy-kit parse "socks5://USER:PASS@gw.example.com:8000" --format masked</code></pre></div>
+        <p class="section__lead">The <a href="https://hasproxy.com/en/blog/python-proxy-setup-requests-httpx-playwright">Python proxy setup guide for requests, httpx and Playwright</a> explains where these converted values fit; for browser automation with Node, see the <a href="https://hasproxy.com/en/integrations/puppeteer">Puppeteer integration walkthrough</a>.</p>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="features-title">
+      <div class="container">
+        <div class="section__head"><p class="eyebrow">Features</p><h2 class="section__title" id="features-title">Credentials, lists and Chromium authentication</h2></div>
+        <div class="split">
+          <div class="prose"><h3>What the libraries handle</h3><ul><li>Mixed <code>host:port:user:pass</code>, <code>user:pass@host:port</code>, HTTP(S), SOCKS5 and bracketed IPv6 inputs.</li><li>Password masking, blank-line and comment skipping, and list deduplication.</li><li>Geo-targeted and sticky usernames with generic <code>dash</code>, <code>plus</code> and <code>underscore</code> syntaxes.</li><li>Chromium Manifest V3 proxy authentication extension directories or ZIP files.</li></ul></div>
+          <div class="prose"><h3>Generic sticky-session builder</h3><p>The Python builder accepts ordinary provider settings; no HasProxy account is implied.</p></div>
+        </div>
+        <div class="code-block code-block--output"><div class="code-block__bar"><span>build_proxy.py</span><button class="copy-btn" type="button" data-copy-target="geo-example" aria-label="Copy generic sticky proxy example"><span class="icon icon--copy" aria-hidden="true"></span>Copy</button></div><pre><code id="geo-example">from proxy_string_kit import build_geo_proxy
+
+ep = build_geo_proxy(
+    username="acct",
+    password="secret",
+    host="gw.example.com",
+    port=8000,
+    preset="dash",
+    country="de",
+    city="berlin",
+    sticky_minutes=30,
+)</code></pre></div>
+      </div>
+    </section>
+
+    <section class="section section--alt" aria-labelledby="preset-title">
+      <div class="container split">
+        <div class="prose"><h2 id="preset-title">Optional HasProxy Residential preset</h2><p>For an existing HasProxy account, the same builder can select the Residential gateway and sticky SOCKS5 port automatically. Residential includes SOCKS5 UDP; Premium Residential is TCP only.</p><p>The <a href="https://hasproxy.com/en/products/residential">Residential proxy specifications and targeting options</a> document the service behind this optional preset.</p></div>
+        <div class="code-block code-block--output"><div class="code-block__bar"><span>hasproxy_preset.py</span><button class="copy-btn" type="button" data-copy-target="preset-example" aria-label="Copy HasProxy preset example"><span class="icon icon--copy" aria-hidden="true"></span>Copy</button></div><pre><code id="preset-example">sticky = build_geo_proxy(
+    username="YOUR_USER",
+    password="YOUR_PASSWORD",
+    scheme="socks5",
+    preset="hasproxy-residential",
+    country="us",
+    state="ny",
+    city="newyorkcity",
+    sticky_minutes=30,
+)
+print(sticky.to_playwright())</code></pre></div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="limitations-title">
+      <div class="container split"><div class="prose"><h2 id="limitations-title">What it does not do</h2><ul><li>It does not connect to a proxy, check latency or confirm an exit IP.</li><li>It does not fetch or scrape target pages.</li><li>Correct conversion cannot make an unsupported protocol or invalid credential work.</li><li>A generated Chromium extension supplies proxy authentication; it is not an antidetect browser by itself.</li></ul><p>After normalization, use the <a href="https://hasproxy.com/en/tools/proxy-checker">online bulk proxy reachability checker</a> or the dedicated open-source checkers below to test the actual endpoint.</p></div><div class="card"><h3 class="card__title">Safe output for logs</h3><p class="card__text">Use <code>to_masked_url()</code>, <code>toMaskedUrl()</code> or the CLI masked format before sharing output. Conversion functions that contain credentials should still be treated as secrets.</p></div></div>
+    </section>
+
+    <section class="section section--alt" id="faq" aria-labelledby="faq-title">
+      <div class="container"><div class="section__head"><p class="eyebrow">FAQ</p><h2 class="section__title" id="faq-title">Parser and package questions</h2></div><div class="faq">
+        <details class="faq__item"><summary><h3>Is the Node package written in TypeScript?</h3></summary><div class="faq__answer"><p>The Node package is JavaScript using ESM and includes type definitions for TypeScript consumers. It requires Node.js 18 or newer; the Python package requires Python 3.9 or newer.</p></div></details>
+        <details class="faq__item"><summary><h3>Which proxy input formats can it parse?</h3></summary><div class="faq__answer"><p>It handles host:port:user:pass, user:pass@host:port, HTTP(S) and SOCKS5 URLs, bracketed IPv6, and passwords containing @ or colons. Lists can skip blank lines and comments and remove duplicate endpoints.</p></div></details>
+        <details class="faq__item"><summary><h3>Does parsing a proxy prove that it works?</h3></summary><div class="faq__answer"><p>No. Parsing and conversion only produce configuration. A syntactically valid endpoint can still be offline, reject authentication or lack the protocol support your client needs.</p></div></details>
+      </div></div>
+    </section>
+
+    <section class="section" aria-labelledby="provider-title"><div class="container"><div class="cta-band"><div class="cta-band__head"><h2 id="provider-title">Need an endpoint to parse?</h2><p>Optional HasProxy Residential service costs $1.00/GB at any volume, with non-expiring GB and a $5.00 minimum deposit. The libraries work with any standard provider.</p></div><div class="btn-row"><a class="btn btn--primary" href="https://hasproxy.com/en/pricing">View pay-as-you-go pricing</a></div></div></div></section>
+
+    <section class="section section--tight" aria-labelledby="related-title"><div class="container"><div class="section__head"><h2 class="section__title" id="related-title">Other open-source projects</h2></div><ul class="link-list"><li><a href="/projects/hasproxy-mcp.html">hasproxy-mcp</a></li><li><a href="/projects/socks5-udp-checker.html">socks5-udp-checker</a></li><li><a href="/projects/serp-geo-rank-tracker.html">serp-geo-rank-tracker</a></li><li><a href="/projects/playwright-residential-proxy-starter.html">Playwright residential proxy starter</a></li><li><a href="/projects/proxy-switcher-extension.html">Browser proxy switchers</a></li></ul></div></section>
+  </main>
+
+  <footer class="site-footer"><div class="container"><div class="site-footer__grid">
+    <div class="site-footer__brand"><a class="brand" href="/" aria-label="VoltYazilim Open Source — home"><span class="brand__mark"><img src="/assets/img/logo-mark.svg" alt="" width="34" height="34"></span><span class="brand__name">VoltYazilim <span class="brand__sub">Open Source</span></span></a><p>VoltYazilim builds these tools and also operates HasProxy, a commercial proxy service. The tools work with any provider.</p></div>
+    <nav aria-label="Site"><h2 class="site-footer__title">Site</h2><ul class="site-footer__list"><li><a href="/#projects">Projects</a></li><li><a href="/#playground">Proxy string playground</a></li><li><a href="/#geo">Geo-targeting builder</a></li><li><a href="https://github.com/voltYazilim">GitHub</a></li></ul></nav>
+    <nav aria-label="Project resources"><h2 class="site-footer__title">This project</h2><ul class="site-footer__list"><li><a href="https://github.com/voltYazilim/proxy-string-kit">Python source and README</a></li><li><a href="https://github.com/voltYazilim/proxy-string-kit-js">Node source and README</a></li><li><a href="https://pypi.org/project/proxy-string-kit/">PyPI registry</a></li><li><a href="https://www.npmjs.com/package/proxy-string-kit">npm registry</a></li></ul></nav>
+  </div><div class="site-footer__bottom"><p>© 2026 VoltYazilim · MIT-licensed open source</p><p><a href="/sitemap.xml">Sitemap</a></p></div></div></footer>
+  <div class="toast" role="status" aria-live="polite" aria-atomic="true" data-toast></div>
+</body>
+</html>

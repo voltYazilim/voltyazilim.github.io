@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="udp-title">
+  <title id="udp-title">socks5-udp-checker: datagrams verified through a relay</title>
+  <g fill="none" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter">
+    <!-- Relay with verified check -->
+    <circle cx="32" cy="32" r="13" stroke="#EDEDE8"/>
+    <path d="M25 32 L30 37 L39 27" stroke="#5FE0A5"/>
+    <!-- Datagram paths in and out -->
+    <path d="M16 20 L21 25 M16 44 L21 39 M43 25 L48 20 M43 39 L48 44" stroke="#6CC7FF"/>
+  </g>
+  <!-- Square datagrams -->
+  <rect x="8" y="12" width="8" height="8" fill="#6CC7FF"/>
+  <rect x="8" y="44" width="8" height="8" fill="#6CC7FF"/>
+  <rect x="48" y="12" width="8" height="8" fill="#6CC7FF"/>
+  <rect x="48" y="44" width="8" height="8" fill="#6CC7FF"/>
+</svg>

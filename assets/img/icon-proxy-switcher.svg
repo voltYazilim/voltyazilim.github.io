@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="sw-title">
+  <title id="sw-title">Globe IP Changer: globe with a proxy profile switch</title>
+  <g fill="none" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter">
+    <!-- Globe -->
+    <circle cx="28" cy="28" r="19" stroke="#6CC7FF"/>
+    <ellipse cx="28" cy="28" rx="8" ry="19" stroke="#6CC7FF"/>
+    <path d="M9 28 H47 M14 17 H42 M14 39 H42" stroke="#6CC7FF"/>
+    <!-- Square profile switch -->
+    <rect x="32" y="40" width="24" height="14" stroke="#5FE0A5"/>
+  </g>
+  <rect x="47" y="44" width="6" height="6" fill="#5FE0A5"/>
+</svg>

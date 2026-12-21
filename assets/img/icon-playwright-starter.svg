@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="pws-title">
+  <title id="pws-title">playwright-residential-proxy-starter: browser window with a residential exit</title>
+  <g fill="none" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter">
+    <!-- Browser window -->
+    <rect x="8" y="12" width="48" height="42" stroke="#6CC7FF"/>
+    <path d="M8 24 H56" stroke="#6CC7FF"/>
+    <!-- Residential home -->
+    <path d="M23 46 V36 L32 28 L41 36 V46 Z M30 46 V39 H34 V46" stroke="#5FE0A5"/>
+  </g>
+  <rect x="14" y="16" width="3" height="3" fill="#EDEDE8"/>
+  <rect x="21" y="16" width="3" height="3" fill="#A0A09A"/>
+</svg>

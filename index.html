@@ -1,189 +1,935 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>VoltYazilim Open Source — Proxy, SOCKS5 UDP &amp; Web Scraping Developer Tools</title>
-  <meta name="description" content="Open-source Python, TypeScript, MCP server, and browser networking utilities by VoltYazilim: proxy-string-kit, hasproxy-mcp, socks5-udp-checker, serp-geo-rank-tracker, and Playwright/Nodriver starters." />
-  <link rel="canonical" href="https://voltyazilim.github.io/" />
-  <style>
-    :root { --bg:#0b0f17; --card:#121826; --border:#1f2937; --fg:#f3f4f6; --muted:#9ca3af; --accent:#38bdf8; --accent2:#34d399; }
-    * { box-sizing: border-box; }
-    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Inter,sans-serif; background:var(--bg); color:var(--fg); line-height:1.65; }
-    .wrap { max-width:980px; margin:0 auto; padding:48px 20px 72px; }
-    header { border-bottom:1px solid var(--border); padding-bottom:28px; margin-bottom:36px; }
-    .badge { display:inline-block; font-size:12px; font-weight:600; color:var(--accent); background:rgba(56,189,248,.12); border:1px solid rgba(56,189,248,.28); padding:4px 10px; border-radius:999px; margin-bottom:12px; }
-    h1 { font-size:clamp(28px,4vw,40px); line-height:1.18; margin:0 0 12px; letter-spacing:-.02em; }
-    h2 { font-size:22px; margin:38px 0 14px; letter-spacing:-.01em; }
-    h3 { font-size:17px; margin:0 0 8px; }
-    p { color:var(--muted); margin:0 0 14px; }
-    a { color:var(--accent); text-decoration:none; }
-    a:hover { text-decoration:underline; }
-    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(290px,1fr)); gap:16px; margin-top:16px; }
-    .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:20px; }
-    .card p { font-size:14px; margin-bottom:12px; }
-    code, pre { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; }
-    pre { background:#070a10; border:1px solid var(--border); border-radius:8px; padding:12px 14px; overflow-x:auto; font-size:13px; color:#e5e7eb; margin:10px 0 12px; }
-    .links { display:flex; flex-wrap:wrap; gap:10px; font-size:13px; font-weight:600; }
-    .pill { display:inline-block; padding:6px 12px; border-radius:8px; border:1px solid var(--border); background:#0f1623; color:var(--fg); font-size:13px; }
-    .pill:hover { border-color:var(--accent); text-decoration:none; }
-    table { width:100%; border-collapse:collapse; margin:14px 0 22px; font-size:14px; }
-    th, td { text-align:left; padding:10px 12px; border-bottom:1px solid var(--border); }
-    th { color:var(--fg); font-weight:600; background:#0f1522; }
-    td { color:var(--muted); }
-    footer { margin-top:52px; padding-top:24px; border-top:1px solid var(--border); font-size:13px; color:var(--muted); }
-  </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Open-Source Proxy, SOCKS5 UDP &amp; Scraping Tools | VoltYazilim</title>
+  <meta name="description" content="MIT-licensed proxy tools: a proxy string parser, SOCKS5 UDP checker, MCP server, Playwright starter, geo SERP checker and a browser proxy switcher.">
+  <link rel="canonical" href="https://voltyazilim.github.io/">
+
+  <meta name="theme-color" content="#0C0C0D" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#F3F4F2" media="(prefers-color-scheme: light)">
+
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="VoltYazilim Open Source">
+  <meta property="og:url" content="https://voltyazilim.github.io/">
+  <meta property="og:title" content="Open-Source Proxy, SOCKS5 UDP &amp; Scraping Tools | VoltYazilim">
+  <meta property="og:description" content="MIT-licensed proxy tools: a proxy string parser, SOCKS5 UDP checker, MCP server, Playwright starter, geo SERP checker and a browser proxy switcher.">
+  <meta property="og:image" content="https://voltyazilim.github.io/assets/img/og-cover.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="VoltYazilim Open Source — proxy, SOCKS5 UDP and scraping tools">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Open-Source Proxy, SOCKS5 UDP &amp; Scraping Tools | VoltYazilim">
+  <meta name="twitter:description" content="MIT-licensed proxy tools: a proxy string parser, SOCKS5 UDP checker, MCP server, Playwright starter, geo SERP checker and a browser proxy switcher.">
+  <meta name="twitter:image" content="https://voltyazilim.github.io/assets/img/og-cover.png">
+
+  <link rel="stylesheet" href="assets/css/site.css">
+  <script defer src="assets/js/site.js"></script>
+  <script>
+    (function () {
+      var d = document.documentElement;
+      d.classList.add('js');
+      try {
+        var t = localStorage.getItem('theme');
+        if (t === 'light' || t === 'dark') d.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "CollectionPage",
-    "name": "VoltYazilim Open-Source Proxy & Scraping Engineering Tools",
-    "url": "https://voltyazilim.github.io/",
-    "publisher": {
-      "@type": "Organization",
-      "name": "VoltYazilim / HasProxy",
-      "url": "https://hasproxy.com/"
-    }
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://voltyazilim.github.io/#org",
+        "name": "VoltYazilim",
+        "url": "https://voltyazilim.github.io/",
+        "sameAs": ["https://github.com/voltYazilim"],
+        "description": "VoltYazilim builds open-source proxy, SOCKS5 UDP and web scraping tools and operates HasProxy, a commercial residential proxy service."
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://voltyazilim.github.io/#website",
+        "name": "VoltYazilim Open Source",
+        "url": "https://voltyazilim.github.io/",
+        "inLanguage": "en",
+        "publisher": { "@id": "https://voltyazilim.github.io/#org" }
+      },
+      {
+        "@type": "CollectionPage",
+        "@id": "https://voltyazilim.github.io/#page",
+        "name": "Open-Source Proxy, SOCKS5 UDP & Scraping Tools",
+        "url": "https://voltyazilim.github.io/",
+        "isPartOf": { "@id": "https://voltyazilim.github.io/#website" },
+        "mainEntity": {
+          "@type": "ItemList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "item": {
+                "@type": "SoftwareSourceCode",
+                "name": "hasproxy-mcp",
+                "description": "Zero-dependency Model Context Protocol server for AI coding agents: parse proxies, build geo-targeted credentials, generate and audit antidetect browser profiles, look up IP geolocation and estimate proxy bandwidth.",
+                "codeRepository": "https://github.com/voltYazilim/hasproxy-mcp",
+                "url": "https://voltyazilim.github.io/projects/hasproxy-mcp.html",
+                "programmingLanguage": "JavaScript",
+                "license": "https://opensource.org/licenses/MIT",
+                "runtimePlatform": "Node.js"
+              }
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "item": {
+                "@type": "SoftwareSourceCode",
+                "name": "proxy-string-kit",
+                "description": "Zero-dependency library and CLI for parsing HTTP(S) and SOCKS5 proxy strings and converting them to Playwright, Puppeteer, httpx, Axios, requests, aiohttp, undici and curl configurations.",
+                "codeRepository": "https://github.com/voltYazilim/proxy-string-kit-js",
+                "url": "https://voltyazilim.github.io/projects/proxy-string-kit.html",
+                "programmingLanguage": ["JavaScript", "Python"],
+                "license": "https://opensource.org/licenses/MIT"
+              }
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "item": {
+                "@type": "SoftwareSourceCode",
+                "name": "socks5-udp-checker",
+                "description": "Zero-dependency Python CLI to verify RFC 1928 SOCKS5 UDP ASSOCIATE support: WebRTC STUN, QUIC/HTTP3 and UDP DNS.",
+                "codeRepository": "https://github.com/voltYazilim/socks5-udp-checker",
+                "url": "https://voltyazilim.github.io/projects/socks5-udp-checker.html",
+                "programmingLanguage": "Python",
+                "license": "https://opensource.org/licenses/MIT"
+              }
+            },
+            {
+              "@type": "ListItem",
+              "position": 4,
+              "item": {
+                "@type": "SoftwareSourceCode",
+                "name": "serp-geo-rank-tracker",
+                "description": "Python library and CLI that compares how a page appears from different countries (status, redirects, title, canonical, hreflang, price) and checks country-specific Bing and DuckDuckGo keyword ranks.",
+                "codeRepository": "https://github.com/voltYazilim/serp-geo-rank-tracker",
+                "url": "https://voltyazilim.github.io/projects/serp-geo-rank-tracker.html",
+                "programmingLanguage": "Python",
+                "license": "https://opensource.org/licenses/MIT"
+              }
+            },
+            {
+              "@type": "ListItem",
+              "position": 5,
+              "item": {
+                "@type": "SoftwareSourceCode",
+                "name": "playwright-residential-proxy-starter",
+                "description": "Node.js and Python Playwright templates plus a Scrapy downloader middleware with per-context sticky sessions and a bandwidth-saving route blocker.",
+                "codeRepository": "https://github.com/voltYazilim/playwright-residential-proxy-starter",
+                "url": "https://voltyazilim.github.io/projects/playwright-residential-proxy-starter.html",
+                "programmingLanguage": ["JavaScript", "Python"],
+                "license": "https://opensource.org/licenses/MIT"
+              }
+            },
+            {
+              "@type": "ListItem",
+              "position": 6,
+              "item": {
+                "@type": "SoftwareSourceCode",
+                "name": "Globe IP Changer",
+                "description": "Manifest V3 browser extension for Chrome and Firefox: country selection on an interactive globe, WebRTC leak guard while connected, and sticky sessions.",
+                "codeRepository": "https://github.com/voltYazilim/globe-ip-changer-extension",
+                "url": "https://voltyazilim.github.io/projects/proxy-switcher-extension.html",
+                "programmingLanguage": "JavaScript",
+                "license": "https://opensource.org/licenses/MIT"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://voltyazilim.github.io/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Do these tools only work with HasProxy?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Every tool works with any standard HTTP(S) or SOCKS5 gateway. HasProxy is the residential network the VoltYazilim team operates and tests them on, but nothing in the tools requires it."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Are the tools free?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. All six projects are open source under the MIT license. You only pay for proxy bandwidth if you decide to use a commercial provider."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How much does HasProxy cost?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Residential is $1.00 per GB at any volume with a $5.00 minimum deposit. Billing is prepaid and pay-as-you-go."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does purchased bandwidth expire?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Purchased GB stay on the account until they are used. There is no monthly reset and no contract."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which HasProxy products support SOCKS5 UDP?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Residential and Unlimited Residential relay SOCKS5 UDP ASSOCIATE (QUIC, HTTP/3, WebRTC). Premium Residential runs over TCP only. You can verify a proxy yourself with socks5-udp-checker."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I target a specific city?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Append targeting tokens to the proxy username, for example -country-ae-state-dubai-city-dubai or -country-us-state-ca-city-losangeles. The username builder above generates the token and links to the matching location page."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do I need a contract or KYC to buy proxies?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. HasProxy is prepaid with no contract and no KYC; an email address is enough to open an account."
+            }
+          }
+        ]
+      }
+    ]
   }
   </script>
 </head>
 <body>
-  <div class="wrap">
-    <header>
-      <span class="badge">Open-Source Networking &amp; Proxy Engineering</span>
-      <h1>VoltYazilim Developer Tools &amp; Proxy SDKs</h1>
-      <p>Zero-dependency CLI diagnostics, URI parsers, MCP servers, and headless browser starters built and maintained by the engineering team behind <a href="https://hasproxy.com/">HasProxy</a> — flat-rate <a href="https://hasproxy.com/en/products/residential">$1/GB non-expiring residential proxies</a> with full RFC 1928 SOCKS5 UDP support.</p>
-      <div class="links">
-        <a class="pill" href="https://hasproxy.com/en/tools/proxy-checker">Free Bulk Proxy Checker</a>
-        <a class="pill" href="https://hasproxy.com/en/protocols">Verified SOCKS5 UDP &amp; Protocols</a>
-        <a class="pill" href="https://hasproxy.com/en/docs">Gateway API &amp; Targeting Docs</a>
-        <a class="pill" href="https://github.com/voltYazilim">GitHub Organization</a>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" data-header>
+    <div class="container site-header__inner">
+      <a class="brand" href="#top" aria-label="VoltYazilim Open Source — home">
+        <span class="brand__name">VoltYazilim<span class="brand__sub"> / open source</span></span>
+      </a>
+
+      <nav class="site-nav" id="site-nav" aria-label="Sections">
+        <ul class="site-nav__list">
+          <li><a class="site-nav__link" href="#projects">Projects</a></li>
+          <li><a class="site-nav__link" href="#playground">Parser</a></li>
+          <li><a class="site-nav__link" href="#geo">Geo</a></li>
+          <li><a class="site-nav__link" href="#tools">Tools</a></li>
+          <li><a class="site-nav__link" href="#hasproxy">Exit</a></li>
+          <li><a class="site-nav__link" href="#faq">FAQ</a></li>
+        </ul>
+      </nav>
+
+      <div class="site-header__actions">
+        <button class="theme-toggle" type="button" aria-label="Toggle light and dark theme" data-theme-toggle>
+          <span class="icon icon--sun" aria-hidden="true"></span>
+          <span class="icon icon--moon" aria-hidden="true"></span>
+        </button>
+        <a class="btn btn--ghost btn--sm" href="https://github.com/voltYazilim" data-nav-close>GitHub</a>
+        <a class="btn btn--primary btn--sm" href="https://hasproxy.com/en/pricing" data-nav-close>HasProxy $1/GB</a>
       </div>
-    </header>
 
-    <section>
-      <h2>Core Open-Source Packages &amp; Utilities</h2>
-      <div class="grid">
-        <article class="card">
-          <h3>hasproxy-mcp (npm)</h3>
-          <p>Model Context Protocol (MCP) server giving Claude, Cursor, Windsurf, and AI agents direct access to residential proxy endpoint generation, live connectivity checks, IP/ASN lookup, and geo-targeted HTTP fetching.</p>
-          <pre>npx -y hasproxy-mcp</pre>
-          <div class="links">
-            <a href="https://github.com/voltYazilim/hasproxy-mcp">GitHub</a>
-            <a href="https://www.npmjs.com/package/hasproxy-mcp">npm</a>
-            <a href="https://hasproxy.com/en/blog/ai-agent-web-scraping-mcp-residential-proxies">AI Agent MCP Guide</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu" data-nav-toggle>
+        <span class="icon icon--menu" aria-hidden="true"></span>
+      </button>
+    </div>
+  </header>
+
+  <nav class="route-rail" aria-label="Connection route" data-route>
+    <span class="route-rail__line" aria-hidden="true"></span>
+    <span class="route-rail__packet" aria-hidden="true" data-route-packet></span>
+    <ol class="route-rail__hops">
+      <li><a class="route-rail__hop" href="#top" data-route-hop="top" aria-label="Hop 1: source"><span>01</span></a></li>
+      <li><a class="route-rail__hop" href="#projects" data-route-hop="projects" aria-label="Hop 2: tools"><span>02</span></a></li>
+      <li><a class="route-rail__hop" href="#playground" data-route-hop="playground" aria-label="Hop 3: parser"><span>03</span></a></li>
+      <li><a class="route-rail__hop" href="#geo" data-route-hop="geo" aria-label="Hop 4: geo targeting"><span>04</span></a></li>
+      <li><a class="route-rail__hop" href="#tools" data-route-hop="tools" aria-label="Hop 5: diagnostics"><span>05</span></a></li>
+      <li><a class="route-rail__hop" href="#faq" data-route-hop="faq" aria-label="Hop 6: answers"><span>06</span></a></li>
+    </ol>
+    <a class="route-rail__exit" href="#hasproxy" data-route-exit>EXIT</a>
+  </nav>
+
+  <main id="main">
+    <!-- ============================== HERO ============================== -->
+    <section class="hero" id="top" aria-labelledby="hero-title" data-route-section>
+      <div class="container">
+        <div class="hero__copy">
+          <h1 class="hero__title" id="hero-title">Open-source tools for the proxy layer of your scraper.</h1>
+          <p class="hero__lead">Parsers, a SOCKS5 UDP checker, an MCP server for AI agents, and browser automation starters. They work with any standard HTTP(S) or SOCKS5 gateway. Built and maintained by the team behind <a href="https://hasproxy.com/">HasProxy</a>, the residential proxy network we run them on.</p>
+          <div class="btn-row hero__actions">
+            <a class="btn btn--primary btn--lg" href="#projects">Browse the tools</a>
+            <a class="btn btn--ghost btn--lg" href="https://hasproxy.com/en/pricing">See HasProxy pricing</a>
           </div>
-        </article>
+        </div>
 
-        <article class="card">
-          <h3>proxy-string-kit (TypeScript &amp; Python)</h3>
-          <p>Strict parser, normalizer, and credential redactor for <code>host:port:user:pass</code>, <code>user:pass@host:port</code>, HTTP(S), and SOCKS5 URI lists — outputs Playwright, httpx, curl, and Axios configs cleanly.</p>
-          <pre>npm i proxy-string-kit
-pip install proxy-string-kit</pre>
-          <div class="links">
-            <a href="https://github.com/voltYazilim/proxy-string-kit-js">TypeScript Repo</a>
-            <a href="https://github.com/voltYazilim/proxy-string-kit">Python Repo</a>
-            <a href="https://hasproxy.com/en/tools/proxy-checker">Online Proxy Checker</a>
-          </div>
-        </article>
-
-        <article class="card">
-          <h3>socks5-udp-checker (Python CLI)</h3>
-          <p>Zero-dependency verifier for RFC 1928 <code>SOCKS5 UDP ASSOCIATE</code>, WebRTC STUN (<code>:19302</code>), and HTTP/3 QUIC (<code>:443</code>) datagram relay — detects proxies that silently drop UDP packets.</p>
-          <pre>pip install socks5-udp-checker</pre>
-          <div class="links">
-            <a href="https://github.com/voltYazilim/socks5-udp-checker">GitHub</a>
-            <a href="https://hasproxy.com/en/protocols">Protocol Matrix</a>
-            <a href="https://hasproxy.com/en/blog/socks5-udp-proxies-webrtc-quic-guide">SOCKS5 UDP Guide</a>
-          </div>
-        </article>
-
-        <article class="card">
-          <h3>serp-geo-rank-tracker</h3>
-          <p>Localized Google and Yandex SERP rank checker supporting country, state, city, and ASN geo-targeting through rotating residential gateways.</p>
-          <pre>git clone https://github.com/voltYazilim/serp-geo-rank-tracker</pre>
-          <div class="links">
-            <a href="https://github.com/voltYazilim/serp-geo-rank-tracker">GitHub</a>
-            <a href="https://hasproxy.com/en/use-cases/serp-seo-tracking">SERP Tracking Use Case</a>
-          </div>
-        </article>
-
-        <article class="card">
-          <h3>playwright-residential-proxy-starter</h3>
-          <p>Production Playwright template demonstrating sticky vs rotating sessions, bandwidth reduction (blocking images/fonts to save 70%+ GB), and leak verification.</p>
-          <pre>git clone https://github.com/voltYazilim/playwright-residential-proxy-starter</pre>
-          <div class="links">
-            <a href="https://github.com/voltYazilim/playwright-residential-proxy-starter">GitHub</a>
-            <a href="https://hasproxy.com/en/integrations/playwright">Playwright Integration</a>
-            <a href="https://hasproxy.com/en/tools/bandwidth-calculator">Bandwidth Calculator</a>
-          </div>
-        </article>
-
-        <article class="card">
-          <h3>Browser Proxy Switcher Extensions</h3>
-          <p>Lightweight Manifest V3 proxy profile switcher for Chrome and Firefox with instant WebRTC leak controls, one-click country presets, and SOCKS5 authentication handling.</p>
-          <pre>https://github.com/voltYazilim/globe-ip-changer-extension</pre>
-          <div class="links">
-            <a href="https://github.com/voltYazilim/globe-ip-changer-extension">Globe IP Changer</a>
-            <a href="https://hasproxy.com/en/tools/my-ip">My IP &amp; WebRTC Test</a>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <section>
-      <h2>Geo-Targeting &amp; Regional Gateway Reference</h2>
-      <p>All tools above work with any standard HTTP(S) or SOCKS5 gateway. When testing localized SERPs, e-commerce pricing, or regional QA workflows on <a href="https://hasproxy.com/">HasProxy</a>, pass location flags directly in the proxy username without extra per-city surcharges:</p>
-      <table>
-        <thead>
-          <tr><th>Target Market</th><th>Username Parameter Example</th><th>Reference Guide &amp; Coverage</th></tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>United Arab Emirates (Dubai / Abu Dhabi)</td>
-            <td><code>-country-ae-state-dubai-city-dubai</code></td>
-            <td><a href="https://hasproxy.com/en/locations/united-arab-emirates">UAE Proxy &amp; Etisalat/du Residential IPs</a></td>
-          </tr>
-          <tr>
-            <td>United States — Los Angeles (PST)</td>
-            <td><code>-country-us-state-ca-city-losangeles</code></td>
-            <td><a href="https://hasproxy.com/en/locations/united-states/los-angeles">Los Angeles Residential Proxies</a></td>
-          </tr>
-          <tr>
-            <td>United States — New York (EST)</td>
-            <td><code>-country-us-state-ny-city-newyorkcity</code></td>
-            <td><a href="https://hasproxy.com/en/locations/united-states/new-york">New York Residential Proxies</a></td>
-          </tr>
-          <tr>
-            <td>Turkey (Istanbul / Ankara)</td>
-            <td><code>-country-tr-state-istanbul-city-istanbul</code></td>
-            <td><a href="https://hasproxy.com/ru/locations/turkiye">Турция прокси (RU)</a> · <a href="https://hasproxy.com/en/locations/turkiye">Turkey Proxies (EN)</a></td>
-          </tr>
-          <tr>
-            <td>Canada &amp; LATAM / Spanish Tools</td>
-            <td><code>-country-ca-state-ontario-city-toronto</code></td>
-            <td><a href="https://hasproxy.com/en/locations/canada">Canada Proxies</a> · <a href="https://hasproxy.com/es/tools/proxy-checker">Probar Proxy Online (ES)</a></td>
-          </tr>
-        </tbody>
-      </table>
-    </section>
-
-    <section>
-      <h2>Free Online Diagnostic Tools</h2>
-      <p>Test proxy lists, download speeds, IP rotation, and header anonymity directly in the browser with no registration:</p>
-      <div class="links">
-        <a class="pill" href="https://hasproxy.com/en/tools/proxy-checker">Bulk Proxy Checker (200 lines)</a>
-        <a class="pill" href="https://hasproxy.com/en/tools/proxy-speed-test">Proxy Speed &amp; TTFB Test</a>
-        <a class="pill" href="https://hasproxy.com/en/tools/rotation-test">IP Rotation Verifier</a>
-        <a class="pill" href="https://hasproxy.com/en/tools/header-checker">HTTP Anonymity Header Checker</a>
-        <a class="pill" href="https://hasproxy.com/en/tools/ip-lookup">IP &amp; ASN Lookup</a>
-        <a class="pill" href="https://hasproxy.com/en/tools/bandwidth-calculator">Proxy GB Bandwidth Calculator</a>
+        <div class="hero__figure">
+          <figure class="wire-figure" data-wire data-format="host-first" aria-labelledby="wire-title">
+            <div class="wire-figure__head">
+              <figcaption class="wire-figure__title" id="wire-title">One SOCKS5 rotating gateway · four accepted notations</figcaption>
+              <div class="tabs__list js-only" role="group" aria-label="Proxy string notation">
+                <button class="tabs__tab" type="button" data-wire-format="host-first" aria-pressed="true">host:port:user:pass</button>
+                <button class="tabs__tab" type="button" data-wire-format="user-first" aria-pressed="false">user:pass@host:port</button>
+                <button class="tabs__tab" type="button" data-wire-format="url" aria-pressed="false">socks5://</button>
+                <button class="tabs__tab" type="button" data-wire-format="url-h" aria-pressed="false">socks5h://</button>
+              </div>
+            </div>
+            <div class="wire-string" aria-label="p1.hasproxy.com:11000:USER-type-residential-country-us:PASS" data-wire-string>
+              <span class="wire-token wire-token--scheme" data-field="scheme" data-wire-scheme><span data-wire-scheme-name>socks5</span><span class="wire-punctuation">://</span></span><span class="wire-token wire-token--host" data-field="host"><span class="wire-host">p1.hasproxy.com</span></span><span class="wire-punctuation" data-wire-separator>:</span><span class="wire-token wire-token--port" data-field="port">11000</span><span class="wire-punctuation" data-wire-separator>:</span><span class="wire-token wire-token--user" data-field="username">USER-type-residential<span class="wire-token--geo">-country-us</span></span><span class="wire-punctuation" data-wire-separator>:</span><span class="wire-token wire-token--pass" data-field="password">PASS</span>
+            </div>
+            <div class="wire-brackets" aria-hidden="true">
+              <span class="wire-bracket wire-bracket--optional" data-wire-bracket="scheme"><i></i><b>scheme</b><span class="wire-bracket__byte">optional</span></span>
+              <span class="wire-bracket" data-wire-bracket="host"><i></i><b>host</b><span class="wire-bracket__byte">gateway</span></span>
+              <span class="wire-bracket" data-wire-bracket="port"><i></i><b>port</b><span class="wire-bracket__byte">11000</span></span>
+              <span class="wire-bracket" data-wire-bracket="user"><i></i><b>username</b><span class="wire-bracket__byte">targeting</span></span>
+              <span class="wire-bracket" data-wire-bracket="pass"><i></i><b>password</b><span class="wire-bracket__byte">redacted</span></span>
+            </div>
+            <p class="wire-note">USER and PASS are placeholders. The password is redacted, not hidden from the grammar.</p>
+            <div class="wire-legend" aria-hidden="true"><span>required field</span><span class="is-optional">optional scheme</span></div>
+            <code class="wire-fallback">p1.hasproxy.com:11000:USER-type-residential-country-us:PASS</code>
+          </figure>
+        </div>
       </div>
     </section>
 
-    <footer>
-      Maintained by <a href="https://github.com/voltYazilim">VoltYazilim</a> · Infrastructure powered by <a href="https://hasproxy.com/">HasProxy.com</a> (<a href="https://hasproxy.com/en/pricing">Pricing</a> · <a href="https://hasproxy.com/en/protocols">Protocols</a> · <a href="https://hasproxy.com/en/locations">Locations</a>).
-    </footer>
-  </div>
+    <!-- ============================ QUICKSTART ========================== -->
+    <section class="section section--tight" id="quickstart" aria-labelledby="quickstart-title">
+      <div class="container">
+        <div class="split">
+          <div>
+            <h2 class="section__title" id="quickstart-title">Install the tool you need</h2>
+            <p class="section__lead">Published on npm and PyPI. The examples use a placeholder gateway, <code>gw.example.com</code>; swap in the host, port and credentials of whichever provider you use.</p>
+          </div>
+          <div class="quickstart-list" aria-label="Install commands">
+            <div class="cmd"><span class="cmd__prompt" aria-hidden="true">$</span><code>npx -y hasproxy-mcp</code></div>
+            <div class="cmd"><span class="cmd__prompt" aria-hidden="true">$</span><code>npm i proxy-string-kit</code></div>
+            <div class="cmd"><span class="cmd__prompt" aria-hidden="true">$</span><code>pip install socks5-udp-checker</code></div>
+            <div class="cmd"><span class="cmd__prompt" aria-hidden="true">$</span><code>pip install serp-geo-rank-tracker</code></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ PROJECTS ============================ -->
+    <section class="section" id="projects" aria-labelledby="projects-title" data-route-section>
+      <div class="container">
+        <div class="section__head" data-hex-source>
+          <span class="section__index">hop 02 · tools</span>
+          <h2 class="section__title" id="projects-title">Six MIT-licensed tools with no SDK to adopt</h2>
+          <p class="section__lead">Each one ships as a plain CLI, library or extension. Install what you need, point it at any gateway, read the source.</p>
+        </div>
+
+        <div class="project-packets">
+          <details class="project-packet" open>
+            <summary class="project-packet__summary">
+              <span class="project-packet__number">01</span>
+              <span class="project-packet__identity"><span class="project-packet__name">hasproxy-mcp</span><span class="project-packet__description">Six local tools that let AI coding agents work with proxies.</span></span>
+              <span class="project-packet__language">JavaScript · MCP</span>
+            </summary>
+            <div class="project-packet__body">
+              <figure class="packet-diagram">
+                <span class="packet-diagram__note">MCP TOOL CALL · field map, not a network protocol</span>
+                <div class="packet-fields">
+                  <span class="packet-field"><span class="packet-field__name">server</span><span class="packet-field__value">hasproxy-mcp</span><span class="packet-field__bits">stdio</span></span>
+                  <span class="packet-field"><span class="packet-field__name">method</span><span class="packet-field__value">tools/call</span><span class="packet-field__bits">JSON-RPC</span></span>
+                  <span class="packet-field packet-field--optional" style="--field-size:2"><span class="packet-field__name">params.name</span><span class="packet-field__value">parse_proxy</span><span class="packet-field__bits">1 of 6 tools</span></span>
+                </div>
+                <table class="packet-mobile-table"><tbody><tr><th scope="row">server</th><td>hasproxy-mcp · stdio</td></tr><tr><th scope="row">method</th><td>tools/call · JSON-RPC</td></tr><tr><th scope="row">params.name</th><td>parse_proxy · 1 of 6 tools</td></tr></tbody></table>
+                <figcaption class="packet-diagram__caption">A real tool invocation shape; the other five tools are listed below.</figcaption>
+              </figure>
+              <div class="project-packet__details">
+                <p class="card__text">A zero-dependency Model Context Protocol server that runs over stdio in Claude Desktop, Cursor, Windsurf and VS Code. Six tools for AI agents: <code>parse_proxy</code>, <code>build_geo_proxy</code>, <code>generate_antidetect_profiles</code>, <code>audit_proxy_profiles</code>, <code>lookup_ip_geo</code> and <code>estimate_proxy_bandwidth</code>. No API key required.</p>
+                <div class="project-packet__commands"><div class="cmd"><span class="cmd__prompt" aria-hidden="true">$</span><code id="cmd-mcp">npx -y hasproxy-mcp</code><button class="copy-btn js-only" type="button" data-copy-target="cmd-mcp" aria-label="Copy command: npx -y hasproxy-mcp"><span class="copy-btn__label">Copy</span></button></div></div>
+                <ul class="link-list">
+                  <li><a href="projects/hasproxy-mcp.html">Project details</a></li>
+                  <li><a href="https://github.com/voltYazilim/hasproxy-mcp">Source on GitHub</a></li>
+                  <li><a href="https://www.npmjs.com/package/hasproxy-mcp">npm package</a></li>
+                  <li><a href="https://modelcontextprotocol.io/" rel="noopener">Model Context Protocol</a></li>
+                </ul>
+              </div>
+              <a class="next-hop" href="https://hasproxy.com/en/blog/ai-agent-web-scraping-mcp-residential-proxies">→ How AI agents use residential proxies over MCP</a>
+            </div>
+          </details>
+
+          <details class="project-packet">
+            <summary class="project-packet__summary">
+              <span class="project-packet__number">02</span>
+              <span class="project-packet__identity"><span class="project-packet__name">proxy-string-kit</span><span class="project-packet__description">Parse, normalize and safely redact proxy connection strings.</span></span>
+              <span class="project-packet__language">JavaScript · Python</span>
+            </summary>
+            <div class="project-packet__body">
+              <figure class="packet-diagram">
+                <span class="packet-diagram__note">PROXY STRING · accepted grammar, not a network protocol</span>
+                <div class="packet-fields">
+                  <span class="packet-field packet-field--optional"><span class="packet-field__name">scheme</span><span class="packet-field__value">socks5://</span><span class="packet-field__bits">optional</span></span>
+                  <span class="packet-field" style="--field-size:2"><span class="packet-field__name">username</span><span class="packet-field__value">user</span><span class="packet-field__bits">decoded</span></span>
+                  <span class="packet-field"><span class="packet-field__name">password</span><span class="packet-field__value">pass</span><span class="packet-field__bits">masked</span></span>
+                  <span class="packet-field" style="--field-size:2"><span class="packet-field__name">host</span><span class="packet-field__value">gw.example.com</span><span class="packet-field__bits">placeholder</span></span>
+                  <span class="packet-field"><span class="packet-field__name">port</span><span class="packet-field__value">9000</span><span class="packet-field__bits">1–65535</span></span>
+                </div>
+                <table class="packet-mobile-table"><tbody><tr><th scope="row">scheme</th><td>socks5:// · optional</td></tr><tr><th scope="row">username</th><td>user · decoded</td></tr><tr><th scope="row">password</th><td>pass · masked</td></tr><tr><th scope="row">host</th><td>gw.example.com · placeholder</td></tr><tr><th scope="row">port</th><td>9000 · 1–65535</td></tr></tbody></table>
+                <figcaption class="packet-diagram__caption">Fields are parsed from actual separators, then emitted in the client's format.</figcaption>
+              </figure>
+              <div class="project-packet__details">
+                <p class="card__text">Zero-dependency parser, normalizer and credential redactor for <code>host:port:user:pass</code>, <code>user:pass@host:port</code>, HTTP(S) and SOCKS5 strings. The Node package is JavaScript (ESM) with TypeScript types and outputs Playwright, Puppeteer, Axios, undici and curl; the Python package outputs requests, httpx, aiohttp, Playwright and curl. Both ship a <code>proxy-kit</code> CLI.</p>
+                <div class="project-packet__commands">
+                  <div class="cmd"><span class="cmd__prompt" aria-hidden="true">$</span><code id="cmd-psk-npm">npm i proxy-string-kit</code><button class="copy-btn js-only" type="button" data-copy-target="cmd-psk-npm" aria-label="Copy command: npm i proxy-string-kit"><span class="copy-btn__label">Copy</span></button></div>
+                  <div class="cmd"><span class="cmd__prompt" aria-hidden="true">$</span><code id="cmd-psk-pip">pip install proxy-string-kit</code><button class="copy-btn js-only" type="button" data-copy-target="cmd-psk-pip" aria-label="Copy command: pip install proxy-string-kit"><span class="copy-btn__label">Copy</span></button></div>
+                </div>
+                <ul class="link-list">
+                  <li><a href="projects/proxy-string-kit.html">Project details</a></li>
+                  <li><a href="https://github.com/voltYazilim/proxy-string-kit-js">Node repo</a></li>
+                  <li><a href="https://github.com/voltYazilim/proxy-string-kit">Python repo</a></li>
+                  <li><a href="https://www.npmjs.com/package/proxy-string-kit">npm</a></li>
+                  <li><a href="https://pypi.org/project/proxy-string-kit/">PyPI</a></li>
+                </ul>
+              </div>
+              <a class="next-hop" href="https://hasproxy.com/en/tools/proxy-checker">→ Test the normalized list in the free bulk proxy checker</a>
+            </div>
+          </details>
+
+          <details class="project-packet">
+            <summary class="project-packet__summary">
+              <span class="project-packet__number">03</span>
+              <span class="project-packet__identity"><span class="project-packet__name">socks5-udp-checker</span><span class="project-packet__description">Verify that a gateway really relays SOCKS5 UDP traffic.</span></span>
+              <span class="project-packet__language">Python · CLI</span>
+            </summary>
+            <div class="project-packet__body">
+              <figure class="packet-diagram">
+                <span class="packet-diagram__note">RFC 1928 UDP REQUEST HEADER · actual wire fields</span>
+                <div class="packet-fields">
+                  <span class="packet-field"><span class="packet-field__name">RSV</span><span class="packet-field__value">00 00</span><span class="packet-field__bits">2 bytes</span></span>
+                  <span class="packet-field"><span class="packet-field__name">FRAG</span><span class="packet-field__value">00</span><span class="packet-field__bits">1 byte</span></span>
+                  <span class="packet-field"><span class="packet-field__name">ATYP</span><span class="packet-field__value">03</span><span class="packet-field__bits">domain</span></span>
+                  <span class="packet-field" style="--field-size:2"><span class="packet-field__name">DST.ADDR</span><span class="packet-field__value">example.com</span><span class="packet-field__bits">length + bytes</span></span>
+                  <span class="packet-field"><span class="packet-field__name">DST.PORT</span><span class="packet-field__value">00 35</span><span class="packet-field__bits">53 · DNS</span></span>
+                </div>
+                <table class="packet-mobile-table"><tbody><tr><th scope="row">RSV</th><td>00 00 · 2 bytes</td></tr><tr><th scope="row">FRAG</th><td>00 · 1 byte</td></tr><tr><th scope="row">ATYP</th><td>03 · domain</td></tr><tr><th scope="row">DST.ADDR</th><td>example.com · length + bytes</td></tr><tr><th scope="row">DST.PORT</th><td>00 35 · 53 · DNS</td></tr></tbody></table>
+                <figcaption class="packet-diagram__caption">One valid UDP-over-SOCKS5 header example for a DNS request; payload follows the header.</figcaption>
+              </figure>
+              <div class="project-packet__details">
+                <p class="card__text">Zero-dependency Python CLI and library that verifies real <a href="https://www.rfc-editor.org/rfc/rfc1928" rel="noopener">RFC 1928</a> <code>SOCKS5 UDP ASSOCIATE</code> support: WebRTC STUN (<code>:19302</code>), QUIC/HTTP3 (<code>:443</code>) and UDP DNS (<code>:53</code>), plus TCP exit IP and latency. Catches proxies that silently drop UDP. The command is <code>socks5-udp-check</code>.</p>
+                <div class="project-packet__commands">
+                  <div class="cmd"><span class="cmd__prompt" aria-hidden="true">$</span><code id="cmd-udp-pip">pip install socks5-udp-checker</code><button class="copy-btn js-only" type="button" data-copy-target="cmd-udp-pip" aria-label="Copy command: pip install socks5-udp-checker"><span class="copy-btn__label">Copy</span></button></div>
+                  <div class="cmd"><span class="cmd__prompt" aria-hidden="true">$</span><code id="cmd-udp-run">socks5-udp-check "socks5://user:pass@gw.example.com:11000"</code><button class="copy-btn js-only" type="button" data-copy-target="cmd-udp-run" aria-label="Copy example check command"><span class="copy-btn__label">Copy</span></button></div>
+                </div>
+                <ul class="link-list">
+                  <li><a href="projects/socks5-udp-checker.html">Project details</a></li>
+                  <li><a href="https://github.com/voltYazilim/socks5-udp-checker">GitHub</a></li>
+                  <li><a href="https://pypi.org/project/socks5-udp-checker/">PyPI</a></li>
+                  <li><a href="https://hasproxy.com/en/blog/socks5-udp-proxies-webrtc-quic-guide">SOCKS5 UDP guide</a></li>
+                </ul>
+              </div>
+              <a class="next-hop" href="https://hasproxy.com/en/protocols">→ Which HasProxy ports relay SOCKS5 UDP</a>
+            </div>
+          </details>
+
+          <details class="project-packet">
+            <summary class="project-packet__summary">
+              <span class="project-packet__number">04</span>
+              <span class="project-packet__identity"><span class="project-packet__name">serp-geo-rank-tracker</span><span class="project-packet__description">Compare localized pages and country-specific keyword ranks.</span></span>
+              <span class="project-packet__language">Python · CLI</span>
+            </summary>
+            <div class="project-packet__body">
+              <figure class="packet-diagram">
+                <span class="packet-diagram__note">CLI ARGUMENTS · command field map, not a network protocol</span>
+                <div class="packet-fields">
+                  <span class="packet-field" style="--field-size:2"><span class="packet-field__name">--url</span><span class="packet-field__value">example.com</span><span class="packet-field__bits">target page</span></span>
+                  <span class="packet-field" style="--field-size:2"><span class="packet-field__name">--countries</span><span class="packet-field__value">us,gb,tr</span><span class="packet-field__bits">ISO codes</span></span>
+                  <span class="packet-field"><span class="packet-field__name">--diff</span><span class="packet-field__value">set</span><span class="packet-field__bits">compare</span></span>
+                </div>
+                <table class="packet-mobile-table"><tbody><tr><th scope="row">--url</th><td>example.com · target page</td></tr><tr><th scope="row">--countries</th><td>us,gb,tr · ISO codes</td></tr><tr><th scope="row">--diff</th><td>set · compare</td></tr></tbody></table>
+                <figcaption class="packet-diagram__caption">The page-comparison command's actual inputs, mapped field by field.</figcaption>
+              </figure>
+              <div class="project-packet__details">
+                <p class="card__text">Python CLI and library with two modes: it compares how a page looks from different countries through a proxy (HTTP status, redirects, title, canonical, <code>hreflang</code>, price and currency), and it checks country-specific Bing and DuckDuckGo keyword ranks. The command is <code>serp-geo-check</code>.</p>
+                <div class="project-packet__commands">
+                  <div class="cmd"><span class="cmd__prompt" aria-hidden="true">$</span><code id="cmd-serp-pip">pip install serp-geo-rank-tracker</code><button class="copy-btn js-only" type="button" data-copy-target="cmd-serp-pip" aria-label="Copy command: pip install serp-geo-rank-tracker"><span class="copy-btn__label">Copy</span></button></div>
+                  <div class="cmd"><span class="cmd__prompt" aria-hidden="true">$</span><code id="cmd-serp-run">serp-geo-check --url https://example.com --countries us,gb,tr --diff</code><button class="copy-btn js-only" type="button" data-copy-target="cmd-serp-run" aria-label="Copy example serp-geo-check command"><span class="copy-btn__label">Copy</span></button></div>
+                </div>
+                <ul class="link-list">
+                  <li><a href="projects/serp-geo-rank-tracker.html">Project details</a></li>
+                  <li><a href="https://github.com/voltYazilim/serp-geo-rank-tracker">GitHub</a></li>
+                  <li><a href="https://pypi.org/project/serp-geo-rank-tracker/">PyPI</a></li>
+                  <li><a href="https://hasproxy.com/en/blog/geo-targeting-country-city-asn-proxies">Geo-targeting country, city &amp; ASN</a></li>
+                </ul>
+              </div>
+              <a class="next-hop" href="https://hasproxy.com/en/use-cases/serp-seo-tracking">→ SERP tracking with in-country residential IPs</a>
+            </div>
+          </details>
+
+          <details class="project-packet">
+            <summary class="project-packet__summary">
+              <span class="project-packet__number">05</span>
+              <span class="project-packet__identity"><span class="project-packet__name">playwright-residential-proxy-starter</span><span class="project-packet__description">Launch browser contexts with sticky, geo-aligned proxy sessions.</span></span>
+              <span class="project-packet__language">Node.js · Python</span>
+            </summary>
+            <div class="project-packet__body">
+              <figure class="packet-diagram">
+                <span class="packet-diagram__note">PLAYWRIGHT PROXY CONFIG · actual option fields, not a network protocol</span>
+                <div class="packet-fields">
+                  <span class="packet-field" style="--field-size:2"><span class="packet-field__name">server</span><span class="packet-field__value">http://gw…:9000</span><span class="packet-field__bits">gateway URL</span></span>
+                  <span class="packet-field" style="--field-size:2"><span class="packet-field__name">username</span><span class="packet-field__value">USER-type…</span><span class="packet-field__bits">session + geo</span></span>
+                  <span class="packet-field"><span class="packet-field__name">password</span><span class="packet-field__value">PASS</span><span class="packet-field__bits">placeholder</span></span>
+                </div>
+                <table class="packet-mobile-table"><tbody><tr><th scope="row">server</th><td>http://gw…:9000 · gateway URL</td></tr><tr><th scope="row">username</th><td>USER-type… · session + geo</td></tr><tr><th scope="row">password</th><td>PASS · placeholder</td></tr></tbody></table>
+                <figcaption class="packet-diagram__caption">The three options Playwright accepts under its proxy configuration.</figcaption>
+              </figure>
+              <div class="project-packet__details">
+                <p class="card__text">Node.js and Python <a href="https://playwright.dev/" rel="noopener">Playwright</a> templates plus a Scrapy downloader middleware. Keeps one sticky residential session per browser context, aligns country with timezone and locale, and blocks images, fonts and media to cut proxy traffic.</p>
+                <div class="project-packet__commands"><div class="cmd"><span class="cmd__prompt" aria-hidden="true">$</span><code id="cmd-pw">git clone https://github.com/voltYazilim/playwright-residential-proxy-starter</code><button class="copy-btn js-only" type="button" data-copy-target="cmd-pw" aria-label="Copy command: git clone playwright-residential-proxy-starter"><span class="copy-btn__label">Copy</span></button></div></div>
+                <ul class="link-list">
+                  <li><a href="projects/playwright-residential-proxy-starter.html">Project details</a></li>
+                  <li><a href="https://github.com/voltYazilim/playwright-residential-proxy-starter">GitHub</a></li>
+                  <li><a href="https://hasproxy.com/en/tools/bandwidth-calculator">Bandwidth calculator</a></li>
+                  <li><a href="https://hasproxy.com/en/use-cases/web-scraping">Web scraping with residential proxies</a></li>
+                </ul>
+              </div>
+              <a class="next-hop" href="https://hasproxy.com/en/integrations/playwright">→ HasProxy Playwright integration notes</a>
+            </div>
+          </details>
+
+          <details class="project-packet">
+            <summary class="project-packet__summary">
+              <span class="project-packet__number">06</span>
+              <span class="project-packet__identity"><span class="project-packet__name">Globe IP Changer</span><span class="project-packet__description">Switch browser proxies by country with WebRTC leak protection.</span></span>
+              <span class="project-packet__language">Chrome · Firefox</span>
+            </summary>
+            <div class="project-packet__body">
+              <figure class="packet-diagram">
+                <span class="packet-diagram__note">MANIFEST V3 · actual manifest fields, not a network protocol</span>
+                <div class="packet-fields">
+                  <span class="packet-field"><span class="packet-field__name">manifest_version</span><span class="packet-field__value">3</span><span class="packet-field__bits">MV3</span></span>
+                  <span class="packet-field" style="--field-size:2"><span class="packet-field__name">permissions</span><span class="packet-field__value">proxy</span><span class="packet-field__bits">browser API</span></span>
+                  <span class="packet-field" style="--field-size:2"><span class="packet-field__name">permissions</span><span class="packet-field__value">storage</span><span class="packet-field__bits">local credentials</span></span>
+                  <span class="packet-field"><span class="packet-field__name">permissions</span><span class="packet-field__value">webRequest</span><span class="packet-field__bits">auth handling</span></span>
+                </div>
+                <table class="packet-mobile-table"><tbody><tr><th scope="row">manifest_version</th><td>3 · MV3</td></tr><tr><th scope="row">permissions</th><td>proxy · browser API</td></tr><tr><th scope="row">permissions</th><td>storage · local credentials</td></tr><tr><th scope="row">permissions</th><td>webRequest · auth handling</td></tr></tbody></table>
+                <figcaption class="packet-diagram__caption">Manifest fields used by the extension; credentials remain in local browser storage.</figcaption>
+              </figure>
+              <div class="project-packet__details">
+                <p class="card__text">A Manifest V3 browser extension for Chrome and Firefox. Pick a country on an interactive globe, keep a WebRTC leak guard on while connected, and rotate sticky sessions. Proxy credentials stay in local browser storage. For username/password proxies on Chrome, use HTTP; Firefox handles authenticated SOCKS5 natively.</p>
+                <div class="project-packet__commands"><div class="cmd"><span class="cmd__prompt" aria-hidden="true">$</span><code id="cmd-ext">git clone https://github.com/voltYazilim/globe-ip-changer-extension</code><button class="copy-btn js-only" type="button" data-copy-target="cmd-ext" aria-label="Copy command: git clone globe-ip-changer-extension"><span class="copy-btn__label">Copy</span></button></div></div>
+                <ul class="link-list">
+                  <li><a href="projects/proxy-switcher-extension.html">Project details</a></li>
+                  <li><a href="https://github.com/voltYazilim/globe-ip-changer-extension">GitHub</a></li>
+                  <li><a href="https://hasproxy.com/en/blog/chrome-firefox-proxy-switcher-webrtc-guide">Proxy switcher &amp; WebRTC guide</a></li>
+                  <li><a href="https://hasproxy.com/en/integrations">Browser integration guides</a></li>
+                </ul>
+              </div>
+              <a class="next-hop" href="https://hasproxy.com/en/tools/my-ip">→ Check your visible IP and WebRTC leaks</a>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================== PLAYGROUND =========================== -->
+    <section class="section" id="playground" aria-labelledby="playground-title" data-route-section>
+      <div class="container">
+        <div class="section__head" data-hex-source>
+          <span class="section__index">hop 03 · parse</span>
+          <h2 class="section__title" id="playground-title">Paste a proxy string, get client config</h2>
+          <p class="section__lead">A small in-browser demo of what <a href="https://github.com/voltYazilim/proxy-string-kit-js">proxy-string-kit</a> does: parse the common formats, mask the password, and print ready-to-use curl, Playwright, httpx and Axios configuration.</p>
+        </div>
+
+        <p class="note no-js-only"><span class="icon icon--bolt" aria-hidden="true"></span><span>The playground needs JavaScript. Without it, install the library instead: <code>npm i proxy-string-kit</code> or <code>pip install proxy-string-kit</code>, then run <code>proxy-kit parse "gw.example.com:9000:user:pass" --format playwright</code>.</span></p>
+
+        <div class="playground js-only" data-playground>
+          <div class="playground__col card">
+            <div class="field">
+              <label class="field__label" for="pg-input">Proxy string</label>
+              <input class="input input--mono" id="pg-input" type="text" inputmode="url" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="gw.example.com:9000:user:pass" aria-describedby="pg-hint pg-status" data-pg-input>
+              <p class="field__hint" id="pg-hint">Accepts <code>host:port:user:pass</code>, <code>user:pass@host:port</code>, <code>host:port</code>, <code>http://…</code>, <code>https://…</code>, <code>socks5://…</code> and <code>socks5h://…</code>.</p>
+            </div>
+
+            <div>
+              <p class="field__label" id="pg-samples-label">Try a sample</p>
+              <div class="playground__samples" role="group" aria-labelledby="pg-samples-label">
+                <button class="tabs__tab" type="button" data-pg-sample="gw.example.com:9000:user:s3cret">host:port:user:pass</button>
+                <button class="tabs__tab" type="button" data-pg-sample="user:s3cret@gw.example.com:9000">user:pass@host:port</button>
+                <button class="tabs__tab" type="button" data-pg-sample="http://user:s3cret@gw.example.com:9000">http://…</button>
+                <button class="tabs__tab" type="button" data-pg-sample="socks5://user:s3cret@gw.example.com:11000">socks5://…</button>
+              </div>
+            </div>
+
+            <div class="playground__options">
+              <label class="playground__scheme" for="pg-scheme">Scheme when none is given
+                <select class="select" id="pg-scheme" data-pg-scheme>
+                  <option value="http" selected>http</option>
+                  <option value="socks5">socks5</option>
+                </select>
+              </label>
+              <label class="check"><input type="checkbox" checked data-pg-mask> Mask password in output</label>
+            </div>
+
+            <p class="playground__status is-idle" id="pg-status" role="status" data-pg-status>Paste a proxy string or pick a sample.</p>
+
+            <dl class="kv" data-pg-parsed hidden>
+              <dt>Scheme</dt><dd data-pg-field="scheme"></dd>
+              <dt>Host</dt><dd data-pg-field="host"></dd>
+              <dt>Port</dt><dd data-pg-field="port"></dd>
+              <dt>Username</dt><dd data-pg-field="username"></dd>
+              <dt>Password</dt><dd data-pg-field="password"></dd>
+              <dt>URL</dt><dd data-pg-field="url"></dd>
+            </dl>
+
+            <p class="note"><span class="icon icon--lock" aria-hidden="true"></span><span>Parsed locally in your browser. Nothing you paste leaves this page.</span></p>
+          </div>
+
+          <div class="playground__col" data-tabs>
+            <div class="playground__output-head">
+              <div class="tabs__list" role="tablist" aria-label="Output format">
+                <button class="tabs__tab" type="button" data-tab="curl" data-tab-first>curl</button>
+                <button class="tabs__tab" type="button" data-tab="playwright">Playwright</button>
+                <button class="tabs__tab" type="button" data-tab="httpx">httpx</button>
+                <button class="tabs__tab" type="button" data-tab="axios">Axios</button>
+              </div>
+            </div>
+
+            <div data-panel="curl">
+              <div class="code-block code-block--output">
+                <div class="code-block__bar"><span>shell</span><button class="copy-btn" type="button" data-copy-target="pg-out-curl" aria-label="Copy curl command"><span class="icon icon--copy" aria-hidden="true"></span>Copy</button></div>
+                <pre tabindex="0"><code id="pg-out-curl" data-pg-out="curl"></code></pre>
+              </div>
+            </div>
+            <div data-panel="playwright">
+              <div class="code-block code-block--output">
+                <div class="code-block__bar"><span>playwright.mjs</span><button class="copy-btn" type="button" data-copy-target="pg-out-playwright" aria-label="Copy Playwright config"><span class="icon icon--copy" aria-hidden="true"></span>Copy</button></div>
+                <pre tabindex="0"><code id="pg-out-playwright" data-pg-out="playwright"></code></pre>
+              </div>
+            </div>
+            <div data-panel="httpx">
+              <div class="code-block code-block--output">
+                <div class="code-block__bar"><span>httpx_client.py</span><button class="copy-btn" type="button" data-copy-target="pg-out-httpx" aria-label="Copy httpx config"><span class="icon icon--copy" aria-hidden="true"></span>Copy</button></div>
+                <pre tabindex="0"><code id="pg-out-httpx" data-pg-out="httpx"></code></pre>
+              </div>
+            </div>
+            <div data-panel="axios">
+              <div class="code-block code-block--output">
+                <div class="code-block__bar"><span>axios.mjs</span><button class="copy-btn" type="button" data-copy-target="pg-out-axios" aria-label="Copy Axios config"><span class="icon icon--copy" aria-hidden="true"></span>Copy</button></div>
+                <pre tabindex="0"><code id="pg-out-axios" data-pg-out="axios"></code></pre>
+              </div>
+            </div>
+
+            <p class="field__hint">Copy takes exactly what is shown, so untick “Mask password” first if you need working credentials. This demo is a simplified re-implementation; for lists, IPv6, deduplication and more output formats use the real library: <a href="https://www.npmjs.com/package/proxy-string-kit">proxy-string-kit on npm</a> or <a href="https://pypi.org/project/proxy-string-kit/">the Python package on PyPI</a>, and see the <a href="https://hasproxy.com/en/blog/python-proxy-setup-requests-httpx-playwright">Python proxy setup guide for requests, httpx and Playwright</a>.</p>
+          </div>
+        </div>
+        <div class="playground__decode" data-wire data-format="url" aria-label="Live proxy string decomposition">
+          <p class="field__label">Decoded connection string</p>
+          <div class="wire-string" data-wire-string>
+            <span class="wire-token wire-token--scheme" data-field="scheme" data-wire-scheme><span data-wire-scheme-name>socks5</span><span class="wire-punctuation">://</span></span><span class="wire-token wire-token--user" data-field="username">USER</span><span class="wire-punctuation" data-wire-separator>:</span><span class="wire-token wire-token--pass" data-field="password">PASS</span><span class="wire-punctuation" data-wire-separator>@</span><span class="wire-token wire-token--host" data-field="host"><span class="wire-host">p1.hasproxy.com</span></span><span class="wire-punctuation" data-wire-separator>:</span><span class="wire-token wire-token--port" data-field="port">11000</span>
+          </div>
+          <div class="wire-brackets" aria-hidden="true">
+            <span class="wire-bracket wire-bracket--optional" data-wire-bracket="scheme"><i></i><b>scheme</b></span>
+            <span class="wire-bracket" data-wire-bracket="user"><i></i><b>username</b></span>
+            <span class="wire-bracket" data-wire-bracket="pass"><i></i><b>password</b></span>
+            <span class="wire-bracket" data-wire-bracket="host"><i></i><b>host</b></span>
+            <span class="wire-bracket" data-wire-bracket="port"><i></i><b>port</b></span>
+          </div>
+          <p class="wire-note" data-pg-wire-note>Waiting for a proxy string. The sample below shows the same field grammar as the hero.</p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ============================== GEO =============================== -->
+    <section class="section" id="geo" aria-labelledby="geo-title" data-route-section>
+      <div class="container">
+        <div class="section__head" data-hex-source>
+          <span class="section__index">hop 04 · target</span>
+          <h2 class="section__title" id="geo-title">Geo-targeting username builder</h2>
+          <p class="section__lead">All tools above work with any standard HTTP(S) or SOCKS5 gateway. When testing localized SERPs, e-commerce pricing or regional QA workflows on <a href="https://hasproxy.com/en/products/residential">HasProxy Residential</a>, you pass location flags directly in the proxy username.</p>
+        </div>
+
+        <div class="geo js-only" data-geo>
+          <div class="card stack">
+            <fieldset class="choice-group">
+              <legend>Target market</legend>
+              <label class="choice"><input type="radio" name="geo-market" value="ae" checked><span class="choice__box"><span class="choice__code" aria-hidden="true">AE</span><span class="choice__label"><strong>United Arab Emirates</strong><span>Dubai</span></span></span></label>
+              <label class="choice"><input type="radio" name="geo-market" value="us-la"><span class="choice__box"><span class="choice__code" aria-hidden="true">US</span><span class="choice__label"><strong>United States</strong><span>Los Angeles, California</span></span></span></label>
+              <label class="choice"><input type="radio" name="geo-market" value="us-ny"><span class="choice__box"><span class="choice__code" aria-hidden="true">US</span><span class="choice__label"><strong>United States</strong><span>New York City, New York</span></span></span></label>
+              <label class="choice"><input type="radio" name="geo-market" value="tr"><span class="choice__box"><span class="choice__code" aria-hidden="true">TR</span><span class="choice__label"><strong>Turkey</strong><span>Istanbul</span></span></span></label>
+              <label class="choice"><input type="radio" name="geo-market" value="ca"><span class="choice__box"><span class="choice__code" aria-hidden="true">CA</span><span class="choice__label"><strong>Canada</strong><span>Toronto, Ontario</span></span></span></label>
+            </fieldset>
+            <div class="field">
+              <label class="field__label" for="geo-user">Your proxy username <span class="text-muted">(optional)</span></label>
+              <input class="input input--mono" id="geo-user" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="USER" maxlength="64" aria-describedby="geo-user-hint" data-geo-user>
+              <p class="field__hint" id="geo-user-hint" data-geo-user-hint>Letters, numbers, dot, underscore and hyphen are allowed.</p>
+            </div>
+            <p class="note"><span class="icon icon--lock" aria-hidden="true"></span><span>Built in your browser. Your username is never sent anywhere, and there is no password field on purpose.</span></p>
+          </div>
+
+          <div class="geo__output">
+            <div class="field">
+              <span class="field__label" id="geo-param-label">Username parameter</span>
+              <div class="geo__result">
+                <output id="geo-param" aria-labelledby="geo-param-label" data-geo-param>-country-ae-state-dubai-city-dubai</output>
+                <button class="copy-btn" type="button" data-copy-target="geo-param" aria-label="Copy username parameter"><span class="icon icon--copy" aria-hidden="true"></span>Copy</button>
+              </div>
+            </div>
+            <div class="field">
+              <span class="field__label" id="geo-full-label">Full Residential username</span>
+              <div class="geo__result">
+                <output id="geo-full" aria-labelledby="geo-full-label" data-geo-full>USER-type-residential-country-ae-state-dubai-city-dubai</output>
+                <button class="copy-btn" type="button" data-copy-target="geo-full" aria-label="Copy full username"><span class="icon icon--copy" aria-hidden="true"></span>Copy</button>
+              </div>
+            </div>
+            <div class="field">
+              <span class="field__label" id="geo-curl-label">Test it with curl</span>
+              <div class="geo__result">
+                <output id="geo-curl" aria-labelledby="geo-curl-label" data-geo-curl>curl -x http://USER-type-residential-country-ae-state-dubai-city-dubai:PASS@p1.hasproxy.com:9000 https://api.ipify.org</output>
+                <button class="copy-btn" type="button" data-copy-target="geo-curl" aria-label="Copy curl test command"><span class="icon icon--copy" aria-hidden="true"></span>Copy</button>
+              </div>
+              <p class="field__hint">Replace <code>PASS</code> with your proxy password. Gateway host and port follow the HasProxy Residential HTTP endpoint.</p>
+            </div>
+
+            <div class="card geo__panel" data-geo-panel="ae">
+              <h3>United Arab Emirates · Dubai</h3>
+              <p class="card__text">Coverage, carriers and city notes are on the <a href="https://hasproxy.com/en/locations/united-arab-emirates">UAE residential proxy location page</a>.</p>
+            </div>
+            <div class="card geo__panel" data-geo-panel="us-la" hidden>
+              <h3>United States · Los Angeles</h3>
+              <p class="card__text">City targeting details are on the <a href="https://hasproxy.com/en/locations/united-states/los-angeles">Los Angeles proxy location page</a>.</p>
+            </div>
+            <div class="card geo__panel" data-geo-panel="us-ny" hidden>
+              <h3>United States · New York</h3>
+              <p class="card__text">City targeting details are on the <a href="https://hasproxy.com/en/locations/united-states/new-york">New York proxy location page</a>.</p>
+            </div>
+            <div class="card geo__panel" data-geo-panel="tr" hidden>
+              <h3>Turkey · Istanbul</h3>
+              <p class="card__text">Coverage is described on the <a href="https://hasproxy.com/en/locations/turkiye">Türkiye proxy location page</a>, also available <a href="https://hasproxy.com/ru/locations/turkiye" hreflang="ru">in Russian</a>.</p>
+            </div>
+            <div class="card geo__panel" data-geo-panel="ca" hidden>
+              <h3>Canada · Toronto</h3>
+              <p class="card__text">Coverage is described on the <a href="https://hasproxy.com/en/locations/canada">Canada proxy location page</a>.</p>
+            </div>
+          </div>
+        </div>
+
+        <h3 class="subhead" id="geo-table-title">Regional gateway reference</h3>
+        <div class="table-wrap">
+          <table role="table" class="table table--stack" aria-labelledby="geo-table-title" data-geo-table>
+            <thead role="rowgroup">
+              <tr role="row"><th role="columnheader" scope="col">Target market</th><th role="columnheader" scope="col">Username parameter example</th><th role="columnheader" scope="col">Reference guide &amp; coverage</th></tr>
+            </thead>
+            <tbody role="rowgroup">
+              <tr role="row" data-geo-row="ae">
+                <td role="cell" data-label="Target market">United Arab Emirates (Dubai / Abu Dhabi)</td>
+                <td role="cell" data-label="Username parameter"><code>-country-ae-state-dubai-city-dubai</code></td>
+                <td role="cell" data-label="Reference"><a href="https://hasproxy.com/en/locations/united-arab-emirates">UAE Proxy &amp; Etisalat/du Residential IPs</a></td>
+              </tr>
+              <tr role="row" data-geo-row="us-la">
+                <td role="cell" data-label="Target market">United States — Los Angeles (PST)</td>
+                <td role="cell" data-label="Username parameter"><code>-country-us-state-ca-city-losangeles</code></td>
+                <td role="cell" data-label="Reference"><a href="https://hasproxy.com/en/locations/united-states/los-angeles">Los Angeles Residential Proxies</a></td>
+              </tr>
+              <tr role="row" data-geo-row="us-ny">
+                <td role="cell" data-label="Target market">United States — New York (EST)</td>
+                <td role="cell" data-label="Username parameter"><code>-country-us-state-ny-city-newyorkcity</code></td>
+                <td role="cell" data-label="Reference"><a href="https://hasproxy.com/en/locations/united-states/new-york">New York Residential Proxies</a></td>
+              </tr>
+              <tr role="row" data-geo-row="tr">
+                <td role="cell" data-label="Target market">Turkey (Istanbul / Ankara)</td>
+                <td role="cell" data-label="Username parameter"><code>-country-tr-state-istanbul-city-istanbul</code></td>
+                <td role="cell" data-label="Reference"><a href="https://hasproxy.com/ru/locations/turkiye" hreflang="ru" lang="ru">Турция прокси (RU)</a> · <a href="https://hasproxy.com/en/locations/turkiye">Turkey Proxies (EN)</a></td>
+              </tr>
+              <tr role="row" data-geo-row="ca">
+                <td role="cell" data-label="Target market">Canada (Toronto)</td>
+                <td role="cell" data-label="Username parameter"><code>-country-ca-state-ontario-city-toronto</code></td>
+                <td role="cell" data-label="Reference"><a href="https://hasproxy.com/en/locations/canada">Canada Proxies</a> · <a href="https://hasproxy.com/es/tools/proxy-checker" hreflang="es" lang="es">Probar Proxy Online (ES)</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="also">Other countries and cities are listed in the <a href="https://hasproxy.com/en/locations">full proxy location directory</a>. For when to pin an IP and when to rotate, read <a href="https://hasproxy.com/en/blog/sticky-vs-rotating-residential-proxies">sticky vs rotating residential proxies</a>.</p>
+        <a class="next-hop" href="https://hasproxy.com/en/blog/geo-targeting-country-city-asn-proxies">→ Country, city and ASN targeting explained</a>
+      </div>
+    </section>
+
+    <!-- ============================= TOOLS ============================== -->
+    <section class="section" id="tools" aria-labelledby="tools-title" data-route-section>
+      <div class="container">
+        <div class="section__head" data-hex-source>
+          <span class="section__index">hop 05 · diagnose</span>
+          <h2 class="section__title" id="tools-title">Free online diagnostic tools</h2>
+          <p class="section__lead">Test proxy lists, download speeds, IP rotation and response headers directly in the browser with no registration. These are hosted on hasproxy.com.</p>
+        </div>
+
+        <ul class="services">
+          <li class="service"><a href="https://hasproxy.com/en/tools/proxy-checker"><span class="service__name">Bulk Proxy Checker</span><span class="service__function">Test up to 200 proxy lines and see which ones respond.</span><span class="service__path">/en/tools/proxy-checker</span></a></li>
+          <li class="service"><a href="https://hasproxy.com/en/tools/proxy-speed-test"><span class="service__name">Proxy Speed &amp; TTFB Test</span><span class="service__function">Measure download speed and time to first byte through a proxy.</span><span class="service__path">/en/tools/proxy-speed-test</span></a></li>
+          <li class="service"><a href="https://hasproxy.com/en/tools/rotation-test"><span class="service__name">IP Rotation Verifier</span><span class="service__function">Confirm that a rotating endpoint actually changes its exit IP.</span><span class="service__path">/en/tools/rotation-test</span></a></li>
+          <li class="service"><a href="https://hasproxy.com/en/tools/header-checker"><span class="service__name">Header Checker</span><span class="service__function">Inspect response headers and the redirect chain of a public URL.</span><span class="service__path">/en/tools/header-checker</span></a></li>
+          <li class="service"><a href="https://hasproxy.com/en/tools/ip-lookup"><span class="service__name">IP &amp; ASN Lookup</span><span class="service__function">Look up the location, ISP and ASN of an IP address.</span><span class="service__path">/en/tools/ip-lookup</span></a></li>
+          <li class="service"><a href="https://hasproxy.com/en/tools/bandwidth-calculator"><span class="service__name">Proxy GB Bandwidth Calculator</span><span class="service__function">Estimate how many GB a scraping or automation job will use.</span><span class="service__path">/en/tools/bandwidth-calculator</span></a></li>
+        </ul>
+        <p class="also">There is also a <a href="https://hasproxy.com/en/tools/my-ip">what-is-my-IP page with a WebRTC test</a>, and the <a href="https://hasproxy.com/en/tools">complete list of free proxy tools</a>.</p>
+      </div>
+    </section>
+
+    <!-- ============================ MORE TOOLS ============================ -->
+    <section class="section" id="more-tools" aria-labelledby="more-tools-title" data-route-section>
+      <div class="container">
+        <div class="section__head" data-hex-source>
+          <span class="section__index">hop 06 · more</span>
+          <h2 class="section__title" id="more-tools-title">More open-source utilities</h2>
+          <p class="section__lead">Additional repositories from the same team.</p>
+        </div>
+        <ul class="link-list">
+          <li><a href="https://github.com/voltYazilim/antidetect-proxy-manager">antidetect-proxy-manager</a> — Node.js library and CLI that generates unique sticky proxy profiles for antidetect browsers and audits exports for duplicate sessions.</li>
+          <li><a href="https://github.com/voltYazilim/hasproxy-browser-extension">hasproxy-browser-extension</a> — Manifest V3 proxy switcher for Chrome, Edge, Brave and Firefox with a proxy-string paste parser and WebRTC leak guard.</li>
+          <li><a href="https://github.com/voltYazilim/proxy-checker-cli">proxy-checker-cli</a> — Concurrent Python and Node.js scripts that bulk-test HTTP(S) and SOCKS5 proxies for reachability, exit IP and latency.</li>
+          <li><a href="https://github.com/voltYazilim/nodriver-stealth-scraper">nodriver-stealth-scraper</a> — Python scraping starter combining Playwright and nodriver with geo-aligned residential proxies and asset blocking.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============================ HASPROXY ============================ -->
+    <section class="cta-band exit-band" id="hasproxy" aria-labelledby="hasproxy-title" data-route-exit-section>
+      <div class="container">
+        <div class="exit-band__route">ROUTE COMPLETE · EXIT NODE</div>
+        <div class="cta-band__head">
+          <h2 class="section__title" id="hasproxy-title">The residential network these tools were built on.</h2>
+          <p class="section__lead">Every tool on this page works with any provider. If you don't have one yet, HasProxy is ours: standard HTTP(S) and SOCKS5 credentials, no SDK, billed per GB.</p>
+        </div>
+        <p class="exit-price">$1.00<span>/GB</span></p>
+        <ul class="exit-features">
+          <li><span>01</span><strong>Same rate at any volume</strong></li>
+          <li><span>02</span><strong>GB never expires</strong></li>
+          <li><span>03</span><strong>SOCKS5 UDP on Residential</strong></li>
+          <li><span>04</span><strong>Country, state, city or ASN in the username</strong></li>
+        </ul>
+        <div class="btn-row">
+          <a class="btn btn--primary btn--lg" href="https://hasproxy.com/en/pricing">View pricing</a>
+          <a class="btn btn--ghost" href="https://hasproxy.com/en/products/residential">Residential product details</a>
+          <a class="btn btn--ghost" href="https://hasproxy.com/en/protocols">Ports &amp; protocols</a>
+        </div>
+        <p class="also">No contract · No KYC · Minimum deposit $5.00.</p>
+        <p class="exit-band__ownership">VoltYazilim builds these tools and also operates HasProxy, a commercial proxy service. The tools work with any provider.</p>
+      </div>
+    </section>
+
+    <!-- ============================== FAQ =============================== -->
+    <section class="section" id="faq" aria-labelledby="faq-title" data-route-section>
+      <div class="container">
+        <div class="section__head" data-hex-source>
+          <span class="section__index">hop 07 · answers</span>
+          <h2 class="section__title" id="faq-title">Frequently asked questions</h2>
+        </div>
+
+        <div class="faq">
+          <details class="faq__item">
+            <summary><h3>Do these tools only work with HasProxy?</h3></summary>
+            <div class="faq__answer"><p>No. Every tool works with any standard HTTP(S) or SOCKS5 gateway. HasProxy is the residential network the VoltYazilim team operates and tests them on, but nothing in the tools requires it.</p></div>
+          </details>
+          <details class="faq__item">
+            <summary><h3>Are the tools free?</h3></summary>
+            <div class="faq__answer"><p>Yes. All six projects are open source under the MIT license. You only pay for proxy bandwidth if you decide to use a commercial provider.</p></div>
+          </details>
+          <details class="faq__item">
+            <summary><h3>How much does HasProxy cost?</h3></summary>
+            <div class="faq__answer"><p>Residential is $1.00 per GB at any volume with a $5.00 minimum deposit. Billing is prepaid and pay-as-you-go. Current rates are on the <a href="https://hasproxy.com/en/pricing">pricing page</a>.</p></div>
+          </details>
+          <details class="faq__item">
+            <summary><h3>Does purchased bandwidth expire?</h3></summary>
+            <div class="faq__answer"><p>No. Purchased GB stay on the account until they are used. There is no monthly reset and no contract.</p></div>
+          </details>
+          <details class="faq__item">
+            <summary><h3>Which HasProxy products support SOCKS5 UDP?</h3></summary>
+            <div class="faq__answer"><p><a href="https://hasproxy.com/en/products/residential">Residential</a> and Unlimited Residential relay SOCKS5 UDP ASSOCIATE (QUIC, HTTP/3, WebRTC). Premium Residential runs over TCP only. You can verify a proxy yourself with <a href="https://github.com/voltYazilim/socks5-udp-checker">socks5-udp-checker</a>.</p></div>
+          </details>
+          <details class="faq__item">
+            <summary><h3>How do I target a specific city?</h3></summary>
+            <div class="faq__answer"><p>Append targeting tokens to the proxy username, for example <code>-country-ae-state-dubai-city-dubai</code> or <code>-country-us-state-ca-city-losangeles</code>. The <a href="#geo">username builder above</a> generates the token and links to the matching location page.</p></div>
+          </details>
+          <details class="faq__item">
+            <summary><h3>Do I need a contract or KYC to buy proxies?</h3></summary>
+            <div class="faq__answer"><p>No. HasProxy is prepaid with no contract and no KYC; an email address is enough to open an account.</p></div>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="site-footer__grid">
+        <div class="site-footer__brand">
+          <a class="brand" href="#top" aria-label="VoltYazilim Open Source — back to top">
+            <span class="brand__name">VoltYazilim<span class="brand__sub"> / open source</span></span>
+          </a>
+          <p>VoltYazilim builds these tools and also operates HasProxy, a commercial proxy service. The tools work with any provider.</p>
+        </div>
+
+        <nav aria-label="Projects">
+          <h2 class="site-footer__title">Projects</h2>
+          <ul class="site-footer__list">
+            <li><a href="https://github.com/voltYazilim/hasproxy-mcp">hasproxy-mcp</a></li>
+            <li><a href="https://github.com/voltYazilim/proxy-string-kit-js">proxy-string-kit (Node)</a></li>
+            <li><a href="https://github.com/voltYazilim/proxy-string-kit">proxy-string-kit (Python)</a></li>
+            <li><a href="https://github.com/voltYazilim/socks5-udp-checker">socks5-udp-checker repo</a></li>
+            <li><a href="https://github.com/voltYazilim/serp-geo-rank-tracker">serp-geo-rank-tracker</a></li>
+            <li><a href="https://github.com/voltYazilim/playwright-residential-proxy-starter">playwright-residential-proxy-starter</a></li>
+            <li><a href="https://github.com/voltYazilim/globe-ip-changer-extension">Globe IP Changer</a></li>
+          </ul>
+        </nav>
+
+        <nav aria-label="HasProxy">
+          <h2 class="site-footer__title">HasProxy</h2>
+          <ul class="site-footer__list">
+            <li><a href="https://hasproxy.com/">HasProxy.com</a></li>
+            <li><a href="https://hasproxy.com/en/pricing">Pricing</a></li>
+            <li><a href="https://hasproxy.com/en/products/residential">Residential proxies</a></li>
+            <li><a href="https://hasproxy.com/en/products/premium-residential">Premium plan</a></li>
+            <li><a href="https://hasproxy.com/en/products/unlimited-residential">Unlimited plan</a></li>
+            <li><a href="https://hasproxy.com/en/protocols">Protocols</a></li>
+            <li><a href="https://hasproxy.com/en/locations">Locations</a></li>
+            <li><a href="https://hasproxy.com/en/docs">Docs</a></li>
+            <li><a href="https://hasproxy.com/en/integrations">Integrations</a></li>
+            <li><a href="https://hasproxy.com/en/use-cases/web-scraping">Web scraping use case</a></li>
+            <li><a href="https://hasproxy.com/en/faq">FAQ</a></li>
+          </ul>
+        </nav>
+
+        <nav aria-label="Free tools on HasProxy">
+          <h2 class="site-footer__title">Free tools</h2>
+          <ul class="site-footer__list">
+            <li><a href="https://hasproxy.com/en/tools/proxy-checker">Proxy checker</a></li>
+            <li><a href="https://hasproxy.com/en/tools/proxy-speed-test">Speed &amp; TTFB test</a></li>
+            <li><a href="https://hasproxy.com/en/tools/rotation-test">Rotation verifier</a></li>
+            <li><a href="https://hasproxy.com/en/tools/header-checker">Header checker</a></li>
+            <li><a href="https://hasproxy.com/en/tools/ip-lookup">IP &amp; ASN lookup</a></li>
+            <li><a href="https://hasproxy.com/en/tools/bandwidth-calculator">GB bandwidth calculator</a></li>
+            <li><a href="https://hasproxy.com/en/tools/my-ip">What is my IP</a></li>
+            <li><a href="https://hasproxy.com/es/tools/proxy-checker" hreflang="es" lang="es">Comprobador de proxies (ES)</a></li>
+          </ul>
+        </nav>
+      </div>
+
+      <div class="site-footer__bottom">
+        <p>© 2026 VoltYazilim · MIT-licensed open source</p>
+        <p><a href="https://github.com/voltYazilim">All repositories on GitHub</a> · <a href="https://hasproxy.com/en/pricing">Get residential proxies from $1.00/GB</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" role="status" aria-live="polite" aria-atomic="true" data-toast></div>
 </body>
 </html>

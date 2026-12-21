@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-labelledby="fv-title">
+  <title id="fv-title">VoltYazilim</title>
+  <rect width="64" height="64" fill="#141415"/>
+  <rect x="1.5" y="1.5" width="61" height="61" fill="none" stroke="#2A2A2C" stroke-width="1"/>
+  <!-- Simplified bolt: solid, square-cornered silhouette for small sizes -->
+  <path d="M40 10 L18 33 H30 L24 54 L46 29 H34 Z" fill="#C8FF2E"/>
+</svg>

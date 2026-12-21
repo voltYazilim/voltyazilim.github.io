@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Page not found | VoltYazilim Open Source</title>
+  <meta name="description" content="This page does not exist. Go back to the VoltYazilim open-source proxy, SOCKS5 UDP and scraping tools.">
+  <meta name="robots" content="noindex">
+
+  <meta name="theme-color" content="#0C0C0D" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#F3F4F2" media="(prefers-color-scheme: light)">
+
+  <!-- Absolute paths: GitHub Pages serves this file for any missing URL depth. -->
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <script defer src="/assets/js/site.js"></script>
+  <script>
+    (function () {
+      var d = document.documentElement;
+      d.classList.add('js');
+      try {
+        var t = localStorage.getItem('theme');
+        if (t === 'light' || t === 'dark') d.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" data-header>
+    <div class="container site-header__inner">
+      <a class="brand" href="/" aria-label="VoltYazilim Open Source — home">
+        <span class="brand__name">VoltYazilim<span class="brand__sub"> / open source</span></span>
+      </a>
+
+      <nav class="site-nav" id="site-nav" aria-label="Sections">
+        <ul class="site-nav__list">
+          <li><a class="site-nav__link" href="/#projects">Projects</a></li>
+          <li><a class="site-nav__link" href="/#playground">Parser</a></li>
+          <li><a class="site-nav__link" href="/#geo">Geo</a></li>
+          <li><a class="site-nav__link" href="/#tools">Tools</a></li>
+          <li><a class="site-nav__link" href="/#hasproxy">Exit</a></li>
+          <li><a class="site-nav__link" href="/#faq">FAQ</a></li>
+        </ul>
+      </nav>
+
+      <div class="site-header__actions">
+        <button class="theme-toggle" type="button" aria-label="Toggle light and dark theme" data-theme-toggle>
+          <span class="icon icon--sun" aria-hidden="true"></span>
+          <span class="icon icon--moon" aria-hidden="true"></span>
+        </button>
+        <a class="btn btn--ghost btn--sm" href="https://github.com/voltYazilim" data-nav-close>GitHub</a>
+        <a class="btn btn--primary btn--sm" href="https://hasproxy.com/en/pricing" data-nav-close>HasProxy $1/GB</a>
+      </div>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu" data-nav-toggle>
+        <span class="icon icon--menu" aria-hidden="true"></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero error-page" aria-labelledby="error-title">
+      <div class="container">
+        <div class="hero__copy">
+          <p class="error-page__code">404 · ROUTE NOT FOUND</p>
+          <h1 class="hero__title" id="error-title">This route dropped the packet.</h1>
+          <p class="hero__lead">The page you asked for does not exist or has moved. The tools are all still here.</p>
+          <ol class="traceroute" aria-label="Available routes">
+            <li><span class="traceroute__hop">01</span><a href="/">VoltYazilim open-source tools</a></li>
+            <li><span class="traceroute__hop">02</span><a href="/#projects">Six proxy and scraping projects</a></li>
+            <li><span class="traceroute__hop">03</span><a href="/#playground">Proxy string parser</a></li>
+            <li><span class="traceroute__hop">04</span><span class="traceroute__loss" aria-label="No response">* * *</span></li>
+          </ol>
+          <a class="next-hop" href="/">→ Return to the source</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="site-footer__grid">
+        <div class="site-footer__brand">
+          <a class="brand" href="/" aria-label="VoltYazilim Open Source — home">
+            <span class="brand__name">VoltYazilim<span class="brand__sub"> / open source</span></span>
+          </a>
+          <p>VoltYazilim builds these tools and also operates HasProxy, a commercial proxy service. The tools work with any provider.</p>
+        </div>
+
+        <nav aria-label="Site">
+          <h2 class="site-footer__title">Site</h2>
+          <ul class="site-footer__list">
+            <li><a href="/#projects">Projects</a></li>
+            <li><a href="/#playground">Proxy string playground</a></li>
+            <li><a href="/#geo">Geo-targeting builder</a></li>
+            <li><a href="/#faq">FAQ</a></li>
+            <li><a href="https://github.com/voltYazilim">GitHub</a></li>
+          </ul>
+        </nav>
+
+        <nav aria-label="HasProxy">
+          <h2 class="site-footer__title">HasProxy</h2>
+          <ul class="site-footer__list">
+            <li><a href="https://hasproxy.com/">HasProxy.com</a></li>
+            <li><a href="https://hasproxy.com/en/pricing">Pricing</a></li>
+            <li><a href="https://hasproxy.com/en/products/residential">Residential proxies</a></li>
+            <li><a href="https://hasproxy.com/en/tools">Free proxy tools</a></li>
+            <li><a href="https://hasproxy.com/en/docs">Docs</a></li>
+          </ul>
+        </nav>
+      </div>
+
+      <div class="site-footer__bottom">
+        <p>© 2026 VoltYazilim · MIT-licensed open source</p>
+        <p><a href="https://github.com/voltYazilim">All repositories on GitHub</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" role="status" aria-live="polite" aria-atomic="true" data-toast></div>
+</body>
+</html>

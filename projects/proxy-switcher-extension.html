@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Open-Source Proxy Switcher Extension for Chrome &amp; Firefox</title>
+  <meta name="description" content="Compare two open-source Manifest V3 proxy switchers with custom profiles, sticky sessions, local credentials and WebRTC leak controls.">
+  <link rel="canonical" href="https://voltyazilim.github.io/projects/proxy-switcher-extension.html">
+  <meta name="theme-color" content="#070A12" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#F5F7FB" media="(prefers-color-scheme: light)">
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="VoltYazilim Open Source">
+  <meta property="og:url" content="https://voltyazilim.github.io/projects/proxy-switcher-extension.html">
+  <meta property="og:title" content="Open-Source Proxy Switcher Extension for Chrome &amp; Firefox">
+  <meta property="og:description" content="Compare two open-source Manifest V3 proxy switchers with custom profiles, sticky sessions, local credentials and WebRTC leak controls.">
+  <meta property="og:image" content="https://voltyazilim.github.io/assets/img/og-cover.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="VoltYazilim Open Source — proxy, SOCKS5 UDP and scraping tools">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Open-Source Proxy Switcher Extension for Chrome &amp; Firefox">
+  <meta name="twitter:description" content="Compare two open-source Manifest V3 proxy switchers with custom profiles, sticky sessions, local credentials and WebRTC leak controls.">
+  <meta name="twitter:image" content="https://voltyazilim.github.io/assets/img/og-cover.png">
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <script defer src="/assets/js/site.js"></script>
+  <script>
+    (function () {
+      var d = document.documentElement;
+      d.classList.add('js');
+      try {
+        var t = localStorage.getItem('theme');
+        if (t === 'light' || t === 'dark') d.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://voltyazilim.github.io/projects/proxy-switcher-extension.html#software",
+        "name": "VoltYazilim open-source proxy switcher extensions",
+        "description": "Manifest V3 proxy switchers for Chrome and Firefox with custom proxy support, local credential storage and WebRTC leak controls.",
+        "url": "https://voltyazilim.github.io/projects/proxy-switcher-extension.html",
+        "applicationCategory": "BrowserApplication",
+        "operatingSystem": "Chrome, Firefox, Edge, Brave",
+        "codeRepository": ["https://github.com/voltYazilim/globe-ip-changer-extension", "https://github.com/voltYazilim/hasproxy-browser-extension"],
+        "license": "https://opensource.org/licenses/MIT",
+        "author": { "@type": "Organization", "name": "VoltYazilim", "url": "https://github.com/voltYazilim" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://voltyazilim.github.io/projects/proxy-switcher-extension.html#breadcrumbs",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://voltyazilim.github.io/" },
+          { "@type": "ListItem", "position": 2, "name": "Projects", "item": "https://voltyazilim.github.io/#projects" },
+          { "@type": "ListItem", "position": 3, "name": "Browser proxy switchers", "item": "https://voltyazilim.github.io/projects/proxy-switcher-extension.html" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://voltyazilim.github.io/projects/proxy-switcher-extension.html#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Can Chrome use SOCKS5 with a username and password?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Not through Chromium's chrome.proxy API as used here. Chrome supports IP-whitelisted SOCKS5 without that authentication flow; choose HTTP for a username/password proxy on Chrome. Firefox supports authenticated SOCKS5 with remote DNS." }
+          },
+          {
+            "@type": "Question",
+            "name": "Where are proxy credentials stored?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Both projects document local browser storage through storage.local. They do not send proxy profiles to an analytics service. Treat browser profile access and extension permissions as part of your security review." }
+          },
+          {
+            "@type": "Question",
+            "name": "Does the WebRTC leak guard guarantee anonymity?",
+            "acceptedAnswer": { "@type": "Answer", "text": "No. The guard changes the browser's WebRTC IP handling policy while connected. It is not a complete anonymity audit; verify the active IP, DNS and WebRTC behavior separately and consider the rest of your browser fingerprint." }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header" data-header><div class="container site-header__inner">
+    <a class="brand" href="/" aria-label="VoltYazilim Open Source — home"><span class="brand__mark"><img src="/assets/img/logo-mark.svg" alt="" width="34" height="34"></span><span class="brand__name">VoltYazilim <span class="brand__sub">Open Source</span></span></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu" data-nav-toggle><span class="icon icon--menu" aria-hidden="true"></span></button>
+    <nav class="site-nav" id="site-nav" aria-label="Sections"><ul class="site-nav__list"><li><a class="site-nav__link" href="/#projects">Projects</a></li><li><a class="site-nav__link" href="/#playground">Playground</a></li><li><a class="site-nav__link" href="/#geo">Geo targeting</a></li><li><a class="site-nav__link" href="/#tools">Free tools</a></li><li><a class="site-nav__link" href="/#hasproxy">HasProxy</a></li><li><a class="site-nav__link" href="/#faq">FAQ</a></li></ul></nav>
+    <div class="site-header__actions"><button class="theme-toggle" type="button" aria-label="Toggle light and dark theme" data-theme-toggle><span class="icon icon--sun" aria-hidden="true"></span><span class="icon icon--moon" aria-hidden="true"></span></button><a class="btn btn--ghost btn--sm" href="https://github.com/voltYazilim" data-nav-close><span class="icon icon--github" aria-hidden="true"></span>GitHub</a></div>
+  </div></header>
+
+  <main id="main">
+    <section class="page-hero" aria-labelledby="page-title"><div class="container">
+      <ol class="breadcrumbs" aria-label="Breadcrumb"><li><a href="/">Home</a></li><li><a href="/#projects">Projects</a></li><li aria-current="page">Browser proxy switchers</li></ol>
+      <div class="split"><div>
+        <h1 class="page-hero__title" id="page-title">Open-source proxy switcher extensions for Chrome and Firefox</h1>
+        <p class="page-hero__lead">Choose a globe-based country switcher or a lightweight paste parser, with local profiles and a WebRTC leak guard in either project.</p>
+        <div class="cmd"><span class="cmd__prompt" aria-hidden="true">$</span><code id="install-command">git clone https://github.com/voltYazilim/globe-ip-changer-extension.git</code><button class="copy-btn js-only" type="button" data-copy-target="install-command" aria-label="Copy Globe IP Changer clone command"><span class="icon icon--copy" aria-hidden="true"></span>Copy</button></div>
+        <div class="btn-row page-hero__actions"><a class="btn btn--primary" href="https://github.com/voltYazilim/globe-ip-changer-extension">Globe IP Changer</a><a class="btn btn--ghost" href="https://github.com/voltYazilim/hasproxy-browser-extension">HasProxy Switcher</a><a class="btn btn--ghost" href="https://addons.mozilla.org/en-US/firefox/addon/hasproxy-globe-ip-changer/">Firefox Add-ons</a></div>
+      </div><div class="feature"><img src="/assets/img/icon-proxy-switcher.svg" alt="" width="72" height="72"><h2 class="feature__title">Manifest V3, local configuration</h2><p class="feature__text">Both repositories are MIT-licensed and keep profiles in <code>storage.local</code>. Review the browser extension architecture in the <a href="https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions">MDN WebExtensions documentation</a>.</p></div></div>
+    </div></section>
+
+    <section class="section" aria-labelledby="install-title"><div class="container">
+      <div class="section__head"><p class="eyebrow">Install</p><h2 class="section__title" id="install-title">Install a release or build from source</h2><p class="section__lead">Globe IP Changer publishes a GitHub Release with separate Chrome and Firefox packages. Its source build requires Python 3.10+ and Node.js 18+.</p></div>
+      <div class="split"><div class="code-block code-block--output"><div class="code-block__bar"><span>Globe IP Changer</span><button class="copy-btn" type="button" data-copy-target="globe-install" aria-label="Copy Globe IP Changer build commands"><span class="icon icon--copy" aria-hidden="true"></span>Copy</button></div><pre><code id="globe-install">git clone https://github.com/voltYazilim/globe-ip-changer-extension.git
+cd globe-ip-changer-extension
+python scripts/build.py</code></pre></div><div class="code-block code-block--output"><div class="code-block__bar"><span>HasProxy Switcher</span><button class="copy-btn" type="button" data-copy-target="switcher-install" aria-label="Copy HasProxy Switcher build commands"><span class="icon icon--copy" aria-hidden="true"></span>Copy</button></div><pre><code id="switcher-install">git clone https://github.com/voltYazilim/hasproxy-browser-extension.git
+cd hasproxy-browser-extension
+npm test
+npm run build</code></pre></div></div>
+      <div class="prose section section--tight"><h3>Load the package</h3><ol><li>For Chrome, Edge or Brave, open <code>chrome://extensions</code>, enable Developer mode and choose Load unpacked.</li><li>For a Globe IP Changer release, select the extracted Chrome folder. For a HasProxy Switcher build, select <code>dist/chrome</code>.</li><li>For Firefox, open <code>about:debugging#/runtime/this-firefox</code> and load the release <code>manifest.json</code> or <code>dist/firefox/manifest.json</code> as a temporary add-on. Globe IP Changer is also listed on Firefox Add-ons.</li></ol><p>The <a href="https://hasproxy.com/en/blog/chrome-firefox-proxy-switcher-webrtc-guide">Chrome and Firefox proxy switcher setup guide</a> covers the connection workflow and WebRTC setting.</p></div>
+    </div></section>
+
+    <section class="section section--alt" aria-labelledby="compare-title"><div class="container">
+      <div class="section__head"><p class="eyebrow">Features</p><h2 class="section__title" id="compare-title">Two interfaces for different switching workflows</h2></div>
+      <div class="table-wrap"><table class="table table--stack"><thead><tr><th scope="col">Project</th><th scope="col">Documented behavior</th></tr></thead><tbody>
+        <tr><td>Globe IP Changer</td><td>Interactive 3D dotted globe, country search, sticky sessions with port rotation, custom HTTP(S) and SOCKS5 profiles, IP and geo display, WebRTC guard, English and Turkish interface.</td></tr>
+        <tr><td>HasProxy Switcher</td><td>Paste parser for common proxy strings and IPv6, automatic authentication challenge handling, WebRTC guard, Firefox remote SOCKS5 DNS, and exit IP and geo display.</td></tr>
+      </tbody></table></div>
+      <div class="split section section--tight"><div class="prose"><h3>Custom proxy example</h3><p>In a custom profile, enter your generic host, port and credentials. Globe IP Changer also accepts username placeholders such as <code>{country}</code>, <code>{session}</code> and <code>{lifetime}</code>.</p></div><div class="code-block code-block--output"><div class="code-block__bar"><span>custom HTTP profile</span><button class="copy-btn" type="button" data-copy-target="generic-example" aria-label="Copy generic browser proxy example"><span class="icon icon--copy" aria-hidden="true"></span>Copy</button></div><pre><code id="generic-example">Protocol: HTTP
+Host: gw.example.com
+Port: 8000
+Username: USER
+Password: PASS</code></pre></div></div>
+      <div class="split"><div class="prose"><h3>Optional HasProxy preset</h3><p>Globe IP Changer can generate Residential country and sticky-session usernames. Use HTTP for username/password authentication on Chrome; Firefox can use authenticated SOCKS5 with remote DNS.</p><p>Browse <a href="https://hasproxy.com/en/locations">country and city coverage for browser exits</a> before selecting a target.</p></div><div class="code-block code-block--output"><div class="code-block__bar"><span>HasProxy Residential</span><button class="copy-btn" type="button" data-copy-target="preset-example" aria-label="Copy HasProxy browser profile example"><span class="icon icon--copy" aria-hidden="true"></span>Copy</button></div><pre><code id="preset-example">Protocol: HTTP
+Host: p1.hasproxy.com
+Sticky HTTP port: 10000
+Username: YOUR_USER-country-us-lifetime-30-session-SESSION
+Password: YOUR_PASSWORD</code></pre></div></div>
+    </div></section>
+
+    <section class="section" aria-labelledby="privacy-title"><div class="container split">
+      <div class="prose"><h2 id="privacy-title">Privacy controls with explicit limits</h2><p>Credentials and profiles stay in local extension storage according to both READMEs, and neither project adds analytics. Globe IP Changer performs HTTPS IP and geolocation verification when requested by its interface; local credential storage does not mean the extension makes no network requests.</p><p>Check the active address with the <a href="https://hasproxy.com/en/tools/my-ip">browser IP, geolocation and WebRTC test</a>, and use the <a href="https://hasproxy.com/en/blog/check-proxy-anonymity-webrtc-dns-leaks">proxy anonymity, WebRTC and DNS leak checklist</a> to investigate beyond a single IP value.</p></div>
+      <div class="card"><h3 class="card__title">Chrome SOCKS5 authentication limitation</h3><p class="card__text">Chromium's <code>chrome.proxy</code> API supports IP-whitelisted SOCKS5 without the username/password flow used by these extensions. On Chrome, select HTTP for an authenticated proxy. Firefox supports authenticated SOCKS5 and remote DNS. This is a browser API limitation, not a setting the extension can bypass.</p></div>
+    </div></section>
+
+    <section class="section section--alt" aria-labelledby="limitations-title"><div class="container split">
+      <div class="prose"><h2 id="limitations-title">What they do not do</h2><ul><li>They do not include proxy service or credentials.</li><li>They do not make Chrome support username/password SOCKS5 authentication.</li><li>A WebRTC policy change is not a complete anonymity or fingerprinting defense.</li><li>They cannot prove that a provider's location label is accurate without an independent IP check.</li><li>Firefox temporary add-ons and manually unpacked Chrome extensions have different update and persistence behavior from store installations.</li></ul></div><div class="card"><h3 class="card__title">Inspect the source and permissions</h3><p class="card__text">Before installing any proxy extension, review its manifest and requested permissions. Proxy configuration gives an extension control over browser routing, so use a browser profile appropriate for that trust decision.</p><ul class="link-list"><li><a href="https://github.com/voltYazilim/globe-ip-changer-extension/releases">Globe IP Changer releases</a></li><li><a href="https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/proxy">MDN proxy API</a></li></ul></div>
+    </div></section>
+
+    <section class="section" id="faq" aria-labelledby="faq-title"><div class="container"><div class="section__head"><p class="eyebrow">FAQ</p><h2 class="section__title" id="faq-title">Authentication, storage and leaks</h2></div><div class="faq">
+      <details class="faq__item"><summary><h3>Can Chrome use SOCKS5 with a username and password?</h3></summary><div class="faq__answer"><p>Not through Chromium's chrome.proxy API as used here. Chrome supports IP-whitelisted SOCKS5 without that authentication flow; choose HTTP for a username/password proxy on Chrome. Firefox supports authenticated SOCKS5 with remote DNS.</p></div></details>
+      <details class="faq__item"><summary><h3>Where are proxy credentials stored?</h3></summary><div class="faq__answer"><p>Both projects document local browser storage through storage.local. They do not send proxy profiles to an analytics service. Treat browser profile access and extension permissions as part of your security review.</p></div></details>
+      <details class="faq__item"><summary><h3>Does the WebRTC leak guard guarantee anonymity?</h3></summary><div class="faq__answer"><p>No. The guard changes the browser's WebRTC IP handling policy while connected. It is not a complete anonymity audit; verify the active IP, DNS and WebRTC behavior separately and consider the rest of your browser fingerprint.</p></div></details>
+    </div></div></section>
+
+    <section class="section section--alt" aria-labelledby="provider-title"><div class="container"><div class="cta-band"><div class="cta-band__head"><h2 id="provider-title">Extensions are free; proxy bandwidth is separate</h2><p>Optional HasProxy Residential service costs $1.00/GB at every volume, purchased GB do not expire, and the minimum deposit is $5.00. Custom profiles work with other providers.</p></div><div class="btn-row"><a class="btn btn--primary" href="https://hasproxy.com/en/pricing">View Residential pricing</a></div></div></div></section>
+
+    <section class="section section--tight" aria-labelledby="related-title"><div class="container"><div class="section__head"><h2 class="section__title" id="related-title">Other open-source projects</h2></div><ul class="link-list"><li><a href="/projects/hasproxy-mcp.html">hasproxy-mcp</a></li><li><a href="/projects/proxy-string-kit.html">proxy-string-kit</a></li><li><a href="/projects/socks5-udp-checker.html">socks5-udp-checker</a></li><li><a href="/projects/serp-geo-rank-tracker.html">serp-geo-rank-tracker</a></li><li><a href="/projects/playwright-residential-proxy-starter.html">Playwright residential proxy starter</a></li></ul></div></section>
+  </main>
+
+  <footer class="site-footer"><div class="container"><div class="site-footer__grid">
+    <div class="site-footer__brand"><a class="brand" href="/" aria-label="VoltYazilim Open Source — home"><span class="brand__mark"><img src="/assets/img/logo-mark.svg" alt="" width="34" height="34"></span><span class="brand__name">VoltYazilim <span class="brand__sub">Open Source</span></span></a><p>VoltYazilim builds these tools and also operates HasProxy, a commercial proxy service. The tools work with any provider.</p></div>
+    <nav aria-label="Site"><h2 class="site-footer__title">Site</h2><ul class="site-footer__list"><li><a href="/#projects">Projects</a></li><li><a href="/#playground">Proxy string playground</a></li><li><a href="/#geo">Geo-targeting builder</a></li><li><a href="https://github.com/voltYazilim">GitHub</a></li></ul></nav>
+    <nav aria-label="Project resources"><h2 class="site-footer__title">These projects</h2><ul class="site-footer__list"><li><a href="https://github.com/voltYazilim/globe-ip-changer-extension">Globe IP Changer source</a></li><li><a href="https://github.com/voltYazilim/hasproxy-browser-extension">HasProxy Switcher source</a></li><li><a href="https://addons.mozilla.org/en-US/firefox/addon/hasproxy-globe-ip-changer/">Firefox Add-ons</a></li><li><a href="/sitemap.xml">Sitemap</a></li></ul></nav>
+  </div><div class="site-footer__bottom"><p>© 2026 VoltYazilim · MIT-licensed open source</p><p><a href="https://github.com/voltYazilim">All repositories on GitHub</a></p></div></div></footer>
+  <div class="toast" role="status" aria-live="polite" aria-atomic="true" data-toast></div>
+</body>
+</html>

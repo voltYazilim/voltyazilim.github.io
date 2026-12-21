@@ -1,0 +1,22 @@
+/* TEAM */
+
+Maintainer: VoltYazilim
+GitHub: https://github.com/voltYazilim
+Infrastructure: HasProxy — https://hasproxy.com/
+
+/* CONTACT */
+
+Site issues and pull requests: https://github.com/voltYazilim/voltyazilim.github.io/issues
+Tool bugs: open an issue in the tool's own repository
+
+/* SITE */
+
+URL: https://voltyazilim.github.io/
+Source: https://github.com/voltYazilim/voltyazilim.github.io
+Last update: 2026/12/20
+Language: English
+Doctype: HTML5
+Standards: HTML5, CSS3, JavaScript
+Components: none — static files, no framework and no build step
+Hosting: GitHub Pages
+Machine-readable summary: https://voltyazilim.github.io/llms.txt
