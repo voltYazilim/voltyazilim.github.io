@@ -12,12 +12,12 @@ The projects listed under Projects are MIT-licensed in their own repositories an
 - [socks5-udp-checker](https://github.com/voltYazilim/socks5-udp-checker): Python CLI and library (`pip install socks5-udp-checker`) that verifies RFC 1928 SOCKS5 UDP ASSOCIATE with WebRTC STUN, QUIC/HTTP3 and UDP DNS probes.
 - [serp-geo-rank-tracker](https://github.com/voltYazilim/serp-geo-rank-tracker): Python library and CLI (`pip install serp-geo-rank-tracker`) that compares localized pages, hreflang tags and prices across countries, with a country-specific Bing and DuckDuckGo keyword rank script.
 - [playwright-residential-proxy-starter](https://github.com/voltYazilim/playwright-residential-proxy-starter): Playwright templates for Node.js and Python with sticky and rotating sessions and image/font/media blocking, plus a Scrapy downloader middleware.
-- [globe-ip-changer-extension](https://github.com/voltYazilim/globe-ip-changer-extension): Manifest V3 proxy switcher extension for Chrome and Firefox with country selection, sticky sessions and a WebRTC leak guard.
+- [globe-ip-changer-extension](https://github.com/voltYazilim/globe-ip-changer-extension) ([Firefox Add-ons](https://addons.mozilla.org/en-US/firefox/addon/hasproxy-globe-ip-changer/)): Manifest V3 proxy switcher extension for Chrome and Firefox with country selection, sticky sessions and a WebRTC leak guard.
 
 ## More tools
 
 - [antidetect-proxy-manager](https://github.com/voltYazilim/antidetect-proxy-manager): Library and CLI (`npm install antidetect-proxy-manager`) that generates sticky proxy profiles with unique session IDs for antidetect browsers and Playwright, and audits exports for duplicate sessions.
-- [hasproxy-browser-extension](https://github.com/voltYazilim/hasproxy-browser-extension): Manifest V3 proxy switcher for Chrome, Edge, Brave and Firefox with a proxy-string paste parser and a WebRTC leak guard.
+- [hasproxy-browser-extension](https://github.com/voltYazilim/hasproxy-browser-extension) ([Firefox Add-ons](https://addons.mozilla.org/en-US/firefox/addon/hasproxy-switcher-webrtc-guard/)): Manifest V3 proxy switcher for Chrome, Edge, Brave and Firefox with a proxy-string paste parser and a WebRTC leak guard.
 - [proxy-checker-cli](https://github.com/voltYazilim/proxy-checker-cli): Concurrent Python and Node.js scripts that bulk-test HTTP(S) and SOCKS5 proxies for reachability, exit IP and latency.
 - [nodriver-stealth-scraper](https://github.com/voltYazilim/nodriver-stealth-scraper): Python scraping starter combining nodriver and Playwright with residential proxies.
 - [awesome-web-scraping-and-proxies](https://github.com/voltYazilim/awesome-web-scraping-and-proxies): Curated list of open-source scraping frameworks, stealth browsers and proxy diagnostic tools.
@@ -34,7 +34,9 @@ The projects listed under Projects are MIT-licensed in their own repositories an
 ## HasProxy resources
 
 - [HasProxy](https://hasproxy.com/): Residential proxy network operated by the same team.
-- [Residential proxies](https://hasproxy.com/en/products/residential): Residential product at $1/GB, the same rate at any volume, with GB that never expires.
+- [Residential proxies](https://hasproxy.com/en/products/residential): Residential IPv4 product from $1/GB with no fixed concurrent connection limit, instant per-connection rotation, and non-expiring GB.
+- [Unlimited Residential proxies](https://hasproxy.com/en/products/unlimited-residential): Fixed-speed residential IPv4 plans (5 Mbps–1 Gbps) with 500 concurrent connections per Mbps, instant rotation or sticky up to 24h, and no GB cap.
+- [Live pricing JSON](https://hasproxy.com/pricing.json): Machine-readable prices, protocols, IPv4 status, and maxConnections per speed tier.
 - [Pricing](https://hasproxy.com/en/pricing): Current prices for all products.
 - [Documentation](https://hasproxy.com/en/docs): Gateway API and username targeting parameters.
 - [Protocols](https://hasproxy.com/en/protocols): HTTP(S) and SOCKS5 ports per product; SOCKS5 UDP is supported on Residential and Unlimited Residential, and Premium Residential is TCP only.
